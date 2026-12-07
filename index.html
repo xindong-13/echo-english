@@ -618,7 +618,7 @@ nav button.on::before{content:'';position:absolute;top:0;left:30%;right:30%;heig
    ====================================================================== */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const KEY='echo.v1';
-const APPVER='echo-v27';   // 更新腳本會自動同步這個數字，用來確認手機跑的是哪一版
+const APPVER='echo-v28';   // 更新腳本會自動同步這個數字，用來確認手機跑的是哪一版
 
 /* ---------- 儲存 ---------- */
 /* 句子進度重置：把 EPOCH 加 1 就會在下次開 App 時清掉所有句子進度（保留金鑰、設定、自訂句、文章、連續天數） */
@@ -1396,7 +1396,12 @@ function pool(){
 const todoIn=(items,mode)=>items.filter(i=>!passOf(i.id)[mode]);
 /* 各模式分別已過幾句（四個模式都過＝畢業） */
 function modePassHtml(items,cur){
-  return `<div class="tiny" style="margin:2px 0 6px">各模式已過（共 ${items.length} 句，四個都過＝畢業）</div>
+  const done=items.filter(i=>isDone(i.id)).length, pct=items.length?Math.round(done/items.length*100):0;
+  return `<button class="gradRow" onclick="showDoneList()" style="display:flex;align-items:center;gap:8px;width:100%;padding:9px 12px;margin:0 0 10px;border:1px solid var(--ac);border-radius:12px;background:var(--bg2);color:inherit;font:inherit;text-align:left;cursor:pointer">
+    <span style="font-size:20px">🎓</span>
+    <span style="flex:1"><b>四個模式全過：${done} / ${items.length} 句</b><span class="tiny">（${pct}%）</span><br><span class="tiny">中翻英、聽力、填空、重組都過＝畢業，不會再出題</span></span>
+    <span class="tiny">看清單 ›</span></button>
+  <div class="tiny" style="margin:2px 0 6px">各模式已過幾句</div>
   <div style="display:grid;grid-template-columns:repeat(${SENT_MODES.length},1fr);gap:6px;text-align:center">`+
   SENT_MODES.map(k=>{
     const m=MODES.find(x=>x.k===k), n=items.filter(i=>passOf(i.id)[k]).length;
@@ -1404,6 +1409,8 @@ function modePassHtml(items,cur){
       <b style="display:block;font-size:17px">${n}</b><span class="tiny">${m.i} ${m.n}</span></div>`;
   }).join('')+`</div>`;
 }
+
+function showDoneList(){ libFilter='done'; libN=40; $('nav button[data-v="library"]').click(); }
 
 /* 出題組成：只從「這個模式還沒過」的句子出。
    約 3 成給錯題本裡的句子（分數越低越容易被抽到），其餘優先出這個模式還沒作答過的，
@@ -2204,10 +2211,12 @@ function stepBuild(){
    ---------------------------------------------------------------------
    字庫在 words.js，分級照大考中心 Level 1～6。
    出題：約 75% 出目前等級的字，25% 複習較低等級的字；答錯過的字比較常出，熟的字比較少出。
-   升降級：答對 +10、答錯 −20，滿 100 升一級，扣到 0 以下降一級。
+   升降級：本級的字答對 +3、低等級複習字答對 +1、答錯 −6，滿 100 升一級，扣到 0 以下降一級；
+   升級、降級或手動換級後都從 40 開始，剛升級時連錯幾題也不會馬上掉回去。
+   要穩定升級，正確率大約要維持在 7 成以上（+3 對 −6，損益兩平點在 2/3）。
    ====================================================================== */
 const VOC_LV=['','入門 ≈A1','基礎 ≈A2','中級 ≈B1','中高級 ≈B1+','高級 ≈B2','進階 ≈C1'];
-const VOC_UP=10, VOC_DOWN=20;
+const VOC_UP=3, VOC_UP_LOW=1, VOC_DOWN=6, VOC_START=40;
 let _voc=null;
 function vocItems(){
   if(!_voc) _voc=(window.WORDS||[]).map(([en,pos,zh,lv])=>({id:'w:'+en,en,pos,zh,lv}));
@@ -2252,28 +2261,30 @@ function vocNext(){
   }
   return Object.assign({},w,{dir,opts:shuffle(opts.concat([w]))});
 }
-function vocRecord(id,ok){
+function vocRecord(id,ok,wlv){
   const r=S.voc.w[id]=Object.assign({ok:0,bad:0,st:0},S.voc.w[id]||{});
   if(ok){ r.ok++; r.st++; } else { r.bad++; r.st=0; }
   r.t=Date.now();
-  let msg='';
+  let msg='', d;
   if(ok){
-    S.voc.xp+=VOC_UP;
-    if(S.voc.xp>=100){ if(S.voc.lv<6){ S.voc.lv++; S.voc.xp=0; msg=`⬆️ 升級！現在是 Level ${S.voc.lv}`; } else S.voc.xp=100; }
+    d=(wlv!=null&&wlv<S.voc.lv)?VOC_UP_LOW:VOC_UP;    // 複習低等級的字比較簡單，加分少一點
+    S.voc.xp+=d;
+    if(S.voc.xp>=100){ if(S.voc.lv<6){ S.voc.lv++; S.voc.xp=VOC_START; msg=`⬆️ 升級！現在是 Level ${S.voc.lv}`; } else S.voc.xp=100; }
   }else{
-    S.voc.xp-=VOC_DOWN;
-    if(S.voc.xp<0){ if(S.voc.lv>1){ S.voc.lv--; S.voc.xp=60; msg=`⬇️ 降到 Level ${S.voc.lv}，先把這級練穩`; } else S.voc.xp=0; }
+    d=-VOC_DOWN;
+    S.voc.xp+=d;
+    if(S.voc.xp<0){ if(S.voc.lv>1){ S.voc.lv--; S.voc.xp=VOC_START; msg=`⬇️ 降到 Level ${S.voc.lv}，先把這級練穩`; } else S.voc.xp=0; }
   }
   S.voc.t=Date.now(); save();
-  return msg;
+  return {msg,d};
 }
 function renderVocHome(){
   const v=S.voc;
   $('#vocLvChips').innerHTML=[1,2,3,4,5,6].map(k=>`<button class="chip ${v.lv===k?'on':''}" data-vl="${k}">L${k}</button>`).join('');
-  $$('#vocLvChips .chip').forEach(c=>c.onclick=()=>{ S.voc.lv=+c.dataset.vl; S.voc.xp=0; S.voc.t=Date.now(); save(); renderHome(); });
+  $$('#vocLvChips .chip').forEach(c=>c.onclick=()=>{ S.voc.lv=+c.dataset.vl; S.voc.xp=VOC_START; S.voc.t=Date.now(); save(); renderHome(); });
   $('#vocXp').style.width=Math.max(0,Math.min(100,v.xp))+'%';
   $('#vocTag').innerHTML=`<span class="tiny">Level ${v.lv}　${VOC_LV[v.lv]}　·　${v.xp} / 100</span>`;
-  $('#vocInfo').textContent=`答對 +${VOC_UP}、答錯 −${VOC_DOWN}，滿 100 升一級，扣到 0 以下降一級。題目大多出目前等級，偶爾複習低一點的等級。`;
+  $('#vocInfo').textContent=`本級的字答對 +${VOC_UP}（複習低等級的字 +${VOC_UP_LOW}）、答錯 −${VOC_DOWN}，滿 100 升一級，扣到 0 以下降一級；換級後從 ${VOC_START} 開始。正確率大約 7 成以上才會穩定往上。`;
   const dirs=[['mix','混合'],['e2c','看英文選中文'],['c2e','看中文選英文']];
   $('#vocDirChips').innerHTML=dirs.map(([k,n])=>`<button class="chip ${v.dir===k?'on':''}" data-vd="${k}">${n}</button>`).join('');
   $$('#vocDirChips .chip').forEach(c=>c.onclick=()=>{ S.voc.dir=c.dataset.vd; save(); renderHome(); });
@@ -2284,6 +2295,7 @@ function renderVocHome(){
   let ok=0,all=0; Object.values(v.w||{}).forEach(r=>{ ok+=r.ok||0; all+=(r.ok||0)+(r.bad||0); });
   $('#sDueL').textContent='本級待熟'; $('#sDue').textContent=todo;
   $('#sMastL').textContent='熟記單字'; $('#sMastered').textContent=known;
+  $('#sModePass').innerHTML=modePassHtml(allItems().filter(i=>!inTrash(i.id)));
   $('#sAvgL').textContent='答對率';   $('#sAvg').textContent=all?Math.round(ok/all*100)+'%':'–';
   $('#poolInfo').textContent=`Level ${v.lv} 共 ${here.length} 個字，還有 ${todo} 個沒熟（連續答對兩次算熟）`;
   $('#btnStart').disabled=!vocLive().length;
@@ -2318,10 +2330,10 @@ function vocAnswer(k){
   const right=cur.opts.findIndex(o=>o.id===cur.id), ok=k===right;
   btns.forEach((b,i)=>{ b.disabled=true; if(i===right) b.classList.add('right'); else if(i===k) b.classList.add('wrong'); });
   const first=!roundLogged.has(F.mode+':'+cur.id);
-  let msg='';
-  if(first){ msg=vocRecord(cur.id,ok); bumpLog(); }
+  let msg='', d=0;
+  if(first){ ({msg,d}=vocRecord(cur.id,ok,cur.lv)); bumpLog(); }
   const e2c=cur.dir==='e2c';
-  $('#vRes').innerHTML=`<div style="font-weight:700;color:${ok?'var(--ac)':'var(--bad)'}">${ok?'✅ 答對':'❌ 答錯'}${first?`　${ok?'+'+VOC_UP:'−'+VOC_DOWN}`:''}</div>
+  $('#vRes').innerHTML=`<div style="font-weight:700;color:${ok?'var(--ac)':'var(--bad)'}">${ok?'✅ 答對':'❌ 答錯'}${first?`　${d>0?'+'+d:'−'+(-d)}`:''}</div>
     <div class="muted" style="margin-top:4px">${esc(cur.en)}　${esc(cur.pos)}　${esc(cur.zh)}</div>
     ${msg?`<div style="margin-top:6px;color:var(--warn);font-weight:600">${esc(msg)}</div>`:''}
     <div class="tiny" style="margin-top:4px">Level ${S.voc.lv}　·　${S.voc.xp} / 100</div>`;
