@@ -8,6 +8,8 @@
    lv   難度 1~3
    note 句型或用法重點（可省略）
    bl   填空模式要挖掉的字（可省略，沒寫的話系統自動挑）
+   alt  其他也算對的英文說法（可省略）；中翻英／聽力用來比對，填空也會接受換成這些說法裡的字
+   fix  修正版次（可省略）。只改 bl／alt／note、英文中文沒變時，把這個數字 +1，垃圾桶裡的這題才會自動放回
 */
 window.BANK = [
 /* ===== 日常會話 ===== */
@@ -402,7 +404,7 @@ window.BANK = [
 {id:"v076",en:"Their staff were exceptionally helpful.",zh:"他們的員工幫忙得無可挑剔。",cat:"vocab",sc:"形容人",lv:3,bl:["exceptionally"],note:"exceptionally＝格外地、非常地"},
 {id:"v077",en:"The instructions were deliberately vague.",zh:"說明是故意寫得模糊。",cat:"vocab",sc:"形容事物",lv:3,bl:["deliberately"],note:"deliberately＝刻意地"},
 {id:"v078",en:"She's capable of handling it alone.",zh:"她有能力自己處理。",cat:"vocab",sc:"形容人",lv:3,bl:["capable"],note:"be capable of + Ving＝有能力做"},
-{id:"v079",en:"That's absolutely worth considering.",zh:"那絕對值得考慮。",cat:"vocab",sc:"表達意見",lv:3,bl:["absolutely","considering"],note:"worth + Ving"},
+{id:"v079",en:"That's absolutely worth considering.",zh:"那絕對值得考慮。",cat:"vocab",sc:"表達意見",lv:3,fix:1,bl:["absolutely","considering"],alt:["That's definitely worth considering.","That's totally worth considering.","That's certainly worth considering."],note:"worth + Ving；「絕對」用 absolutely / definitely 都可以"},
 {id:"v080",en:"I'd rather not commit to anything yet.",zh:"我還不想先答應任何事。",cat:"vocab",sc:"表達意見",lv:3,bl:["commit"],note:"commit to＝承諾、投入"},
 
 /* ============ 日常會話 · 天氣 ============ */
@@ -410,7 +412,7 @@ window.BANK = [
 {id:"d162",en:"Looks like it's going to rain later.",zh:"看起來等一下要下雨了。",cat:"daily",sc:"天氣",lv:1,note:"looks like = 看起來"},
 {id:"d163",en:"Don't forget to bring an umbrella.",zh:"別忘了帶把傘。",cat:"daily",sc:"天氣",lv:1},
 {id:"d164",en:"The weather's been so unpredictable lately.",zh:"最近天氣變化很難預測。",cat:"daily",sc:"天氣",lv:2,note:"unpredictable = 難以預測的"},
-{id:"d165",en:"It's really humid today, isn't it?",zh:"今天真的很悶熱，對吧？",cat:"daily",sc:"天氣",lv:1},
+{id:"d165",en:"It's really humid today, isn't it?",zh:"今天真的很悶熱，對吧？",cat:"daily",sc:"天氣",lv:1,fix:1,bl:["humid"],note:"humid = 潮濕悶熱"},
 {id:"d166",en:"I love this cool breeze.",zh:"我很喜歡這陣涼風。",cat:"daily",sc:"天氣",lv:1},
 {id:"d167",en:"It's supposed to clear up by the afternoon.",zh:"聽說下午天氣會放晴。",cat:"daily",sc:"天氣",lv:2,note:"be supposed to = 應該會、據說會"},
 {id:"d168",en:"We got caught in a sudden downpour.",zh:"我們遇到一場突如其來的大雨。",cat:"daily",sc:"天氣",lv:3,note:"downpour = 傾盆大雨"},
@@ -473,7 +475,7 @@ window.BANK = [
 {id:"d215",en:"Let's raise a toast to the new year.",zh:"我們來為新的一年舉杯吧。",cat:"daily",sc:"派對聚會",lv:2,note:"raise a toast = 舉杯敬酒"},
 {id:"d216",en:"I had such a great time last night.",zh:"我昨晚玩得很開心。",cat:"daily",sc:"派對聚會",lv:1},
 {id:"d217",en:"Sorry I couldn't make it to your party.",zh:"抱歉我沒辦法參加你的派對。",cat:"daily",sc:"派對聚會",lv:1},
-{id:"d218",en:"The music was way too loud to talk.",zh:"音樂太大聲了，根本沒辦法講話。",cat:"daily",sc:"派對聚會",lv:1},
+{id:"d218",en:"The music was way too loud for us to talk.",zh:"音樂太大聲了，我們根本沒辦法講話。",cat:"daily",sc:"派對聚會",lv:1,bl:["loud","talk"],alt:["The music was way too loud to talk over.","The music was so loud we couldn't talk."],note:"too + 形容詞 + for 人 + to V；講話的是「我們」不是音樂，所以要加 for us"},
 {id:"d219",en:"Let's keep the party going a bit longer.",zh:"我們再讓派對繼續熱鬧一下吧。",cat:"daily",sc:"派對聚會",lv:1},
 {id:"d220",en:"It was nice catching up with everyone.",zh:"很高興能跟大家聊聊近況。",cat:"daily",sc:"派對聚會",lv:2,note:"catch up = 敘舊、聊近況"},
 
@@ -491,7 +493,7 @@ window.BANK = [
 
 /* ============ 日常會話 · 拒絕婉拒 ============ */
 {id:"d231",en:"That sounds fun, but I'll have to pass this time.",zh:"聽起來很好玩，但這次我只好先不參加了。",cat:"daily",sc:"拒絕婉拒",lv:2,note:"pass = 婉拒、跳過"},
-{id:"d232",en:"I'm going to have to pass this time.",zh:"這次我可能要跳過了。",cat:"daily",sc:"拒絕婉拒",lv:2,note:"pass = 婉拒、不參加"},
+{id:"d232",en:"I'm going to have to pass this time.",zh:"這次我只好先不參加了。",cat:"daily",sc:"拒絕婉拒",lv:2,bl:["pass"],alt:["I'll have to pass this time."],note:"pass = 婉拒、不參加；I'll have to pass 是母語人士很常用的客氣拒絕"},
 {id:"d233",en:"Thanks for the offer, but I'm okay.",zh:"謝謝你的好意，但我這邊還好。",cat:"daily",sc:"拒絕婉拒",lv:1},
 {id:"d234",en:"I don't think that'll work for me.",zh:"我覺得那樣對我來說行不通。",cat:"daily",sc:"拒絕婉拒",lv:1},
 {id:"d235",en:"Maybe some other time.",zh:"或許改天吧。",cat:"daily",sc:"拒絕婉拒",lv:1},
@@ -808,7 +810,7 @@ window.BANK = [
 {id:"t214",en:"Do you have any vegetarian options?",zh:"你們有素食選項嗎？",cat:"travel",sc:"異地用餐",lv:1},
 {id:"t215",en:"Is this spicy? I can't handle spicy food.",zh:"這個辣嗎？我不太能吃辣。",cat:"travel",sc:"異地用餐",lv:1},
 {id:"t216",en:"Could I get this to go instead?",zh:"這個可以改成外帶嗎？",cat:"travel",sc:"異地用餐",lv:1},
-{id:"t217",en:"What do you recommend for someone who's never had this before?",zh:"第一次吃這個的話你推薦什麼？",cat:"travel",sc:"異地用餐",lv:2},
+{id:"t217",en:"What do you recommend for someone who's never had this before?",zh:"第一次吃這個的話你推薦什麼？",cat:"travel",sc:"異地用餐",lv:2,fix:1,bl:["recommend","never"],alt:["What do you recommend for people who've never had this before?","What would you recommend for someone who's never had this before?","What do you recommend for someone who's never tried this before?"],note:"someone 搭 who's（who has）；換成 people 的話要跟著改成 who've（who have）"},
 {id:"t218",en:"Is tap water safe to drink here?",zh:"這裡的自來水可以喝嗎？",cat:"travel",sc:"異地用餐",lv:1},
 {id:"t219",en:"Could we get separate checks, please?",zh:"可以幫我們分開結帳嗎？",cat:"travel",sc:"異地用餐",lv:2},
 {id:"t220",en:"That was honestly one of the best meals I've had.",zh:"老實說這是我吃過最好吃的一餐之一。",cat:"travel",sc:"異地用餐",lv:2},

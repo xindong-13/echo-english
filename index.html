@@ -618,7 +618,7 @@ nav button.on::before{content:'';position:absolute;top:0;left:30%;right:30%;heig
    ====================================================================== */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const KEY='echo.v1';
-const APPVER='echo-v28';   // 更新腳本會自動同步這個數字，用來確認手機跑的是哪一版
+const APPVER='echo-v29';   // 更新腳本會自動同步這個數字，用來確認手機跑的是哪一版
 
 /* ---------- 儲存 ---------- */
 /* 句子進度重置：把 EPOCH 加 1 就會在下次開 App 時清掉所有句子進度（保留金鑰、設定、自訂句、文章、連續天數） */
@@ -1648,18 +1648,19 @@ $('#btnPrev').onclick=()=>{
 };
 /* ---------- 垃圾桶：覺得題目怪怪的就先丟進來，修好之後更新版本會自動放回 ---------- */
 function trashAdd(item,why){
-  S.trash[item.id]={t:Date.now(),en:item.en,zh:item.zh,why:String(why||'').slice(0,200)};
+  S.trash[item.id]={t:Date.now(),en:item.en,zh:item.zh,fix:item.fix||0,why:String(why||'').slice(0,200)};
   save();
 }
 function trashDel(id){ delete S.trash[id]; S.trashGone[id]=Date.now(); save(); }
-/* 開 App 時檢查：垃圾桶裡的題目內容跟丟進來時不一樣了（代表修好了）→ 自動放回 */
+/* 開 App 時檢查：垃圾桶裡的題目內容跟丟進來時不一樣了（代表修好了）→ 自動放回
+   英文中文沒變、只改了填空字或替代說法的，bank.js 會把那句的 fix 版次 +1 */
 function trashAutoRestore(){
   const by={}; allItems().forEach(i=>by[i.id]=i); vocItems().forEach(i=>by[i.id]=i);
   let back=0;
   Object.entries(S.trash||{}).forEach(([id,t])=>{
     const it=by[id];
     if(!it){ trashDel(id); return; }          // 題目已經被刪掉了，垃圾桶也不用留
-    if(it.en!==t.en || it.zh!==t.zh){ trashDel(id); back++; }
+    if(it.en!==t.en || it.zh!==t.zh || (it.fix||0)!==(t.fix||0)){ trashDel(id); back++; }
   });
   if(back) toast(`🛠 ${back} 題修好的題目已放回練習`,3500);
 }
@@ -2037,11 +2038,20 @@ function stepCloze(){
   $('#zSkip').onclick=()=>clozeResult(true);
   $('#zCheck').onclick=()=>clozeResult(false);
 }
+/* 填空：這格換成使用者的字後，整句剛好是某個也算對的說法（內建 alt 或 AI 認可過的），就算對 */
+function clozeAltOk(k,val){
+  if(!val.trim()) return false;
+  const others=altsOf(cur).slice(1).map(norm);
+  if(!others.length) return false;
+  let bi=0;
+  const s=clozeParts(cur).map(p=>p.t!==undefined?p.t:(bi++===k?val:p.b)).join('');
+  return others.includes(norm(s));
+}
 function clozeResult(gaveUp){
   const inputs=$$('#cStage .blk');
   let right=0;
-  inputs.forEach(el=>{
-    const ok = norm(el.value)===norm(el.dataset.w);
+  inputs.forEach((el,k)=>{
+    const ok = norm(el.value)===norm(el.dataset.w) || (!gaveUp && clozeAltOk(k,el.value));
     if(ok) right++;
     el.classList.add(ok?'ok':'no'); el.disabled=true;
     if(!ok && !el.value) el.value='—';
