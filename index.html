@@ -250,8 +250,18 @@ body{
 .seg .chip{flex:1;min-width:0;border:0;background:none;border-radius:10px;padding:8px 4px;font-size:13px;text-align:center;white-space:nowrap;color:var(--tx2);transition:background .15s,color .15s}
 .seg .chip.on{background:rgba(255,255,255,.1);color:var(--tx);font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.35)}
 
+/* 練習日曆 */
+.heat-wrap{display:flex;gap:5px}
+.heat-days{display:grid;grid-template-rows:14px repeat(7,1fr);gap:3px;font-size:9.5px;color:var(--tx3);line-height:1}
+.heat-days span{display:flex;align-items:center}
+.heat-months{display:grid;gap:3px;height:14px;font-size:9.5px;color:var(--tx3);white-space:nowrap}
+.heat-grid{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;gap:3px}
+.heat-grid i{display:block;aspect-ratio:1;border-radius:3px;cursor:pointer}
+.heat-grid i.sel{outline:2px solid var(--tx)!important;outline-offset:-2px}
+#streakPill{cursor:pointer}
+
 /* 練習模式方塊 */
-.modes{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .mode{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 2px 10px;border-radius:14px;
   background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);color:var(--tx2);font-size:12.5px;transition:all .15s}
 .mode i{font-style:normal;font-size:22px;line-height:1;filter:grayscale(.5);opacity:.75;transition:all .15s}
@@ -335,6 +345,12 @@ nav button.on::before{content:'';position:absolute;top:0;left:30%;right:30%;heig
         </div>
       </div>
 
+      <div class="card" id="revCard" style="display:none">
+        <h2>🔁 畢業複習 <span id="revN" style="color:var(--ac)"></span></h2>
+        <p class="tiny" style="margin:0 0 12px" id="revInfo"></p>
+        <button class="btn pri full" id="btnRevRun">開始複習</button>
+      </div>
+
       <div class="card">
         <h2>練習模式</h2>
         <div class="modes" id="modeChips"></div>
@@ -348,6 +364,15 @@ nav button.on::before{content:'';position:absolute;top:0;left:30%;right:30%;heig
         <div class="prog" style="margin:14px 0 6px;height:8px"><i id="vocXp" style="width:0%"></i></div>
         <p class="tiny" id="vocInfo" style="margin:0 0 12px"></p>
         <div class="seg" id="vocDirChips"></div>
+      </div>
+
+      <div class="card" id="quickCard" style="display:none">
+        <h2>即時回應</h2>
+        <div class="tiny" style="margin-bottom:7px">情境</div>
+        <div class="chips" id="qTopic"></div>
+        <div class="seg" id="qLv" style="margin-top:12px"></div>
+        <div class="seg" id="qIn" style="margin-top:10px"></div>
+        <p class="tiny" id="qInInfo" style="margin:9px 0 0"></p>
       </div>
 
       <div class="card" id="scopeCard">
@@ -623,7 +648,7 @@ nav button.on::before{content:'';position:absolute;top:0;left:30%;right:30%;heig
    ====================================================================== */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const KEY='echo.v1';
-const APPVER='echo-v31';   // 更新腳本會自動同步這個數字，用來確認手機跑的是哪一版
+const APPVER='echo-v32';   // 更新腳本會自動同步這個數字，用來確認手機跑的是哪一版
 
 /* ---------- 儲存 ---------- */
 /* 句子進度重置：把 EPOCH 加 1 就會在下次開 App 時清掉所有句子進度（保留金鑰、設定、自訂句、文章、連續天數） */
@@ -643,7 +668,10 @@ const DEFAULT={
   articles:[],      // AI 生成 / 自己貼上的長文章（格式同 articles.js）
   reads:{},         // 文章 id -> {t,n,quiz:[答對,題數],sh:跟讀平均分}
   artGone:{},       // 刪掉的文章 id -> 刪除時間（同步時避免被對面救回來）
-  pass:{},          // 句子 id -> {模式: 通過時間}；四個句子模式都過了就「畢業」不再出題
+  pass:{},          // 句子 id -> {模式: 通過時間}；四個句子模式都過了就「畢業」
+  passGone:{},      // 'id|模式' -> 時間：畢業複習沒過而取消的過關（同步時避免被對面救回來）
+  rev:{},           // 畢業複習 id -> {s:已通過幾次複習(0~3),t:最後一次複習時間}；畢業後 7、30、90 天各考一次，三次都過就永久畢業
+  qrt:[],           // 即時回應：最近 50 次的反應時間（毫秒）
   trash:{},         // 垃圾桶 id -> {t,en,zh,why}；內容被修正（版本更新後 en/zh 變了）就自動放回
   trashGone:{},     // 從垃圾桶放回的 id -> 時間（同步用）
   gsat:{r:{},mock:[],tr:{},es:{}},      // 學測模擬題：各題組成績、模擬考紀錄、翻譯與作文的最後作答（不屬於句子進度，EPOCH 不會清）
@@ -653,10 +681,11 @@ const DEFAULT={
   set:{
     provider:'gemini',
     keys:{gemini:'',anthropic:''},
-    models:{gemini:'gemini-3.6-flash',anthropic:'claude-sonnet-5'},
+    models:{gemini:'gemini-3.6-flash',anthropic:'claude-haiku-5-5'},
     accent:'en-US',rate:0.9,len:10,autoJudge:true,
     buildConfuse:false,                                // 重組句型：混淆模式（多塞用不到的字）
-    goals:{translate:5,listen:5,cloze:10,build:5,vocab:20}      // 每個模式各自的每日目標
+    quick:{topic:'mix',lv:'2',input:'type'},           // 即時回應：主題、難度、作答方式（type 打字不限時／speak 開口 5 秒）
+    goals:{translate:5,listen:5,cloze:10,build:5,vocab:20,quick:5}      // 每個模式各自的每日目標
   }
 };
 let didReset=false;
@@ -674,11 +703,15 @@ function migrate(o){
   const S2=Object.assign(base,o);
   const s=Object.assign({},DEFAULT.set,o.set||{});
   s.keys=Object.assign({gemini:'',anthropic:''},s.keys||{});
-  s.models=Object.assign({gemini:'gemini-3.6-flash',anthropic:'claude-sonnet-5'},s.models||{});
+  s.models=Object.assign({gemini:'gemini-3.6-flash',anthropic:'claude-haiku-5-5'},s.models||{});
+  // 舊版清單裡的 Claude 模型換成同級的新版（Haiku 4.5 → 5.5 更便宜也更聰明）
+  const CLAUDE_UP={'claude-sonnet-5':'claude-sonnet-5-5','claude-opus-5':'claude-opus-5-5','claude-haiku-4-5-20251001':'claude-haiku-5-5','claude-haiku-4-5':'claude-haiku-5-5'};
+  if(CLAUDE_UP[s.models.anthropic]) s.models.anthropic=CLAUDE_UP[s.models.anthropic];
+  s.quick=Object.assign({topic:'mix',lv:'2',input:'type'},s.quick||{});
   // 舊版存的 Gemini 模型已被 Google 停用給新帳號，自動換掉
   if(/^gemini-2\.5-(flash|pro)$/.test(s.models.gemini||'')) s.models.gemini='gemini-3.6-flash';
   S2.sync=Object.assign({url:'',key:'',code:'',last:0,auto:true},o.sync||{});
-  s.goals=Object.assign({translate:5,listen:5,cloze:10,build:5,vocab:20},s.goals||{});
+  s.goals=Object.assign({translate:5,listen:5,cloze:10,build:5,vocab:20,quick:5},s.goals||{});
   delete s.goals.shadow;                                  // 跟讀模式已移除
   delete s.goal;
   if(o.set&&o.set.key){ s.keys.anthropic=s.keys.anthropic||o.set.key; s.provider=s.provider||'anthropic'; }
@@ -694,7 +727,7 @@ function migrate(o){
 function resetProgress(o){
   const now=Date.now();
   Object.keys(o.wrong||{}).forEach(id=>{ (o.wrongGone=o.wrongGone||{})[id]=now; });
-  o.prog={}; o.wrong={}; o.pass={}; o.scores=[];
+  o.prog={}; o.wrong={}; o.pass={}; o.scores=[]; o.rev={}; o.passGone={};
   o.epoch=EPOCH; didReset=true;
 }
 /* ---------- 儲存：localStorage ＋ IndexedDB 雙寫 ----------
@@ -782,12 +815,19 @@ function mergeState(local,remote){
   const Le=L.epoch||0, Re=R.epoch||0;
   if(Re!==Le){
     const N=Re>Le?R:L;
-    const pick=o=>Object.assign({},o,{prog:N.prog||{},wrong:N.wrong||{},pass:N.pass||{},scores:N.scores||[],epoch:N.epoch||0});
+    const pick=o=>Object.assign({},o,{prog:N.prog||{},wrong:N.wrong||{},pass:N.pass||{},scores:N.scores||[],rev:N.rev||{},passGone:N.passGone||{},epoch:N.epoch||0});
     L=pick(L); R=pick(R);
   }
   const m=JSON.parse(JSON.stringify(L));
 
-  m.pass = maxObj(L.pass,R.pass,(a,b)=>maxObj(a,b,(x,y)=>Math.min(x,y)));
+  // 過關紀錄：先用「取消過關」墓碑把兩邊各自過濾，再取聯集（同一模式取較早的過關時間）。
+  // 先過濾再合併，重新過關的新紀錄才不會被對面還沒同步的舊紀錄連帶刪掉。
+  m.passGone = maxObj(L.passGone,R.passGone,(a,b)=>Math.max(a,b));
+  const passLive=P=>{ const o={}; Object.entries(P||{}).forEach(([id,ms])=>{ const x={};
+    Object.entries(ms||{}).forEach(([k,t])=>{ if(!((m.passGone[id+'|'+k]||0)>=t)) x[k]=t; });
+    if(Object.keys(x).length) o[id]=x; }); return o; };
+  m.pass = maxObj(passLive(L.pass),passLive(R.pass),(a,b)=>maxObj(a,b,(x,y)=>Math.min(x,y)));
+  m.rev  = maxObj(L.rev,R.rev,(a,b)=>((b.t||0)>(a.t||0)?b:a));
   m.trashGone = maxObj(L.trashGone,R.trashGone,(a,b)=>Math.max(a,b));
   m.trash = maxObj(L.trash,R.trash,(a,b)=>((b.t||0)>(a.t||0)?b:a));
   Object.keys(m.trash).forEach(k=>{ if((m.trashGone[k]||0) >= (m.trash[k].t||0)) delete m.trash[k]; });
@@ -1089,6 +1129,54 @@ function passBadges(id){
   return MODES.filter(m=>SENT_MODES.includes(m.k)).map(m=>`<span style="color:${p[m.k]?'var(--ac)':'var(--tx3)'}">${p[m.k]?'✓':'·'}${m.n}</span>`).join('　');
 }
 
+/* ---------- 畢業複習：畢業後 7、30、90 天各抽考一次 ----------
+   每次隨機挑一個句子模式，第一次作答 ≥90 分（沒先看答案）就算過，排到下一關；三關都過＝永久畢業。
+   沒過 → 取消那個模式的過關，句子回到一般練習（那個模式重新過了就再次畢業，複習從 7 天重新算）。 */
+const REV_DAYS=[7,30,90];
+const gradTime=id=>Math.max(0,...SENT_MODES.map(k=>passOf(id)[k]||0));
+const revOf=id=>(S.rev&&S.rev[id])||{s:0,t:0};
+/* 這句距離下次複習還有幾天（≤0 代表到期）；不是畢業句或已永久畢業回傳 null */
+function revDueIn(id){
+  if(!isDone(id)) return null;
+  const r=revOf(id);
+  if((r.s||0)>=REV_DAYS.length) return null;
+  const base=Math.max(r.t||0,gradTime(id));
+  return REV_DAYS[r.s||0]-calDaysSince(base);
+}
+const revDue=id=>{ const d=revDueIn(id); return d!==null && d<=0; };
+const revForever=id=>isDone(id)&&(revOf(id).s||0)>=REV_DAYS.length;
+function revDueItems(){
+  return allItems().filter(i=>!inTrash(i.id)&&revDue(i.id))
+    .sort((a,b)=>Math.max(revOf(a.id).t||0,gradTime(a.id))-Math.max(revOf(b.id).t||0,gradTime(b.id)));
+}
+/* 記錄一次複習結果；回傳給 passNote 顯示的代碼 */
+function revRecord(id,mode,ok){
+  const now=Date.now();
+  // 先存一份，AI 改判「意思一樣」時可以還原再改成通過
+  ROUND.revSnap=ROUND.revSnap||{};
+  ROUND.revSnap[id]={rev:S.rev[id]?Object.assign({},S.rev[id]):null, passT:passOf(id)[mode], gone:S.passGone[id+'|'+mode], ok};
+  const r=revOf(id);
+  if(ok){
+    S.rev[id]={s:(r.s||0)+1,t:now};
+    save();
+    return S.rev[id].s>=REV_DAYS.length ? 'rev-forever' : 'rev-ok';
+  }
+  S.rev[id]={s:0,t:now};
+  if(S.pass[id]){ delete S.pass[id][mode]; S.passGone[id+'|'+mode]=now; }
+  save();
+  return 'rev-fail';
+}
+/* AI 判定意思一樣：把剛剛記成「沒過」的複習改回通過 */
+function revOverride(id,mode){
+  const sn=ROUND.revSnap&&ROUND.revSnap[id];
+  if(!sn) return revRecord(id,mode,true);
+  if(sn.ok) return S.rev[id]&&S.rev[id].s>=REV_DAYS.length?'rev-forever':'rev-ok';
+  if(sn.rev) S.rev[id]=sn.rev; else delete S.rev[id];
+  if(sn.passT){ S.pass[id]=S.pass[id]||{}; S.pass[id][mode]=sn.passT; }
+  if(sn.gone) S.passGone[id+'|'+mode]=sn.gone; else delete S.passGone[id+'|'+mode];
+  return revRecord(id,mode,true);
+}
+
 /* ---------- 錯題本 ---------- */
 function wrongAdd(id,why,acc){
   const w=S.wrong[id]||{t:0,streak:0,why:''};
@@ -1207,11 +1295,11 @@ const PROVIDERS={
   anthropic:{
     name:'Anthropic Claude（付費）',
     models:[
-      ['claude-sonnet-5','Claude Sonnet 5 — 推薦，便宜快速'],
-      ['claude-opus-5','Claude Opus 5 — 最強，較貴'],
-      ['claude-haiku-4-5-20251001','Claude Haiku 4.5 — 最便宜']
+      ['claude-haiku-5-5','Claude Haiku 5.5 — 推薦，超便宜又快（練一個月約幾塊台幣）'],
+      ['claude-sonnet-5-5','Claude Sonnet 5.5 — 更聰明，作文批改更細（約貴 20 倍）'],
+      ['claude-opus-5-5','Claude Opus 5.5 — 最強，最貴']
     ],
-    def:'claude-sonnet-5'
+    def:'claude-haiku-5-5'
   }
 };
 const curProv = ()=> PROVIDERS[S.set.provider] ? S.set.provider : 'gemini';
@@ -1223,9 +1311,15 @@ async function ai(messages,opt={}){
   return curProv()==='anthropic' ? callAnthropic(messages,opt) : callGemini(messages,opt);
 }
 
-async function callAnthropic(messages,{system,max=900,temperature=0.6}={}){
+async function callAnthropic(messages,{system,max=900}={}){
   const k=curKey();
   if(!k) throw new Error('NOKEY');
+  const model=curModel();
+  // Claude 5 系列：不收 temperature（傳了會 400）；用 effort:'low' 讓它少想一點、回得快又省錢。
+  // 思考用的 token 也算在 max_tokens 裡，所以多留一點空間，避免答案被截斷。
+  const gen5=/^claude-(haiku|sonnet|opus)-5/.test(model);
+  const body={model,max_tokens:gen5?max+2000:max,system,messages};
+  if(gen5) body.output_config={effort:'low'};
   const r=await fetch('https://api.anthropic.com/v1/messages',{
     method:'POST',
     headers:{
@@ -1234,7 +1328,7 @@ async function callAnthropic(messages,{system,max=900,temperature=0.6}={}){
       'anthropic-version':'2023-06-01',
       'anthropic-dangerous-direct-browser-access':'true'
     },
-    body:JSON.stringify({model:curModel(),max_tokens:max,temperature,system,messages})
+    body:JSON.stringify(body)
   });
   if(!r.ok){
     let d=''; try{ d=(await r.json()).error?.message||''; }catch(e){}
@@ -1242,7 +1336,9 @@ async function callAnthropic(messages,{system,max=900,temperature=0.6}={}){
       /credit balance/i.test(d)?'帳戶餘額不足，請到 Console → Billing 儲值':(d||('HTTP '+r.status)));
   }
   const j=await r.json();
-  return (j.content||[]).filter(c=>c.type==='text').map(c=>c.text).join('').trim();
+  const out=(j.content||[]).filter(c=>c.type==='text').map(c=>c.text).join('').trim();
+  if(!out) throw new Error(j.stop_reason==='refusal'?'這段內容 AI 不能回應，換個講法再試':'沒有回覆內容，請再試一次');
+  return out;
 }
 
 /* Google 在 2026 年把 generateContent 換成 Interactions API，舊模型對新帳號不再開放。
@@ -1306,25 +1402,36 @@ async function geminiOnce(model,messages,{system,temperature=0.6}={}){
   return txt.trim();
 }
 
+/* 免費額度是「每個模型各自算」的：這個模型今天用完（429）就先借用下一個模型，
+   但不改掉你選的模型，明天額度重置後又會回來用它。 */
+const geminiTired={};               // 模型 -> 撞到額度上限的時間（這段時間先跳過它）
 async function callGemini(messages,opt={}){
   const first=curModel();
-  const chain=[first,...GEMINI_FALLBACK.filter(m=>m!==first)];
-  let lastErr=null;
+  const all=[first,...GEMINI_FALLBACK.filter(m=>m!==first)];
+  const fresh=m=>!geminiTired[m]||Date.now()-geminiTired[m]>10*60e3;
+  const chain=all.filter(fresh).concat(all.filter(m=>!fresh(m)));
+  let lastErr=null, quotaHit=false;
   for(let i=0;i<chain.length;i++){
+    const m=chain[i];
     try{
-      const out=await geminiOnce(chain[i],messages,opt);
-      if(i>0){                       // 換成能用的模型並記住
-        S.set.models.gemini=chain[i]; save();
-        toast('已自動切換到可用的模型：'+chain[i],3000);
-        if($('#setModel')&&$('#v-me').classList.contains('on')) renderProvider();
+      const out=await geminiOnce(m,messages,opt);
+      if(m!==first){
+        if(quotaHit||!fresh(first)) toast('原本的模型額度用完了，這次先用 '+m,3000);
+        else{                        // 原本的模型已被停用：換成能用的模型並記住
+          S.set.models.gemini=m; save();
+          toast('已自動切換到可用的模型：'+m,3000);
+          if($('#setModel')&&$('#v-me').classList.contains('on')) renderProvider();
+        }
       }
       return out;
     }catch(e){
       lastErr=e;
       if(e.message==='NOKEY') throw e;
-      if(!(isModelGone(e.raw)||isModelGone(e.message)||e.status===404)) throw e;  // 只有「模型不可用」才往下試
+      if(e.status===429){ geminiTired[m]=Date.now(); quotaHit=true; continue; }
+      if(!(isModelGone(e.raw)||isModelGone(e.message)||e.status===404)) throw e;  // 其他錯誤（金鑰、網路）不用往下試
     }
   }
+  if(quotaHit) throw new Error('所有 Gemini 模型的免費額度都用完了（或太頻繁），等一下或明天再試；想要穩定可以到設定改用 Claude');
   throw lastErr||new Error('沒有可用的 Gemini 模型');
 }
 /* 從 AI 回覆裡挖出 JSON。
@@ -1378,11 +1485,12 @@ const MODES=[
   {k:'listen',   n:'聽力',    i:'🎧',d:'只聽不看，把聽到的句子說出來。練耳朵。'},
   {k:'cloze',    n:'填空',    i:'✏️',d:'看中文，把英文句子挖掉的關鍵字打出來。專攻單字拼寫與用法。'},
   {k:'build',    n:'重組',    i:'🧩',d:'把打散的單字排回正確語序，專攻句型結構，不用開口。'},
-  {k:'vocab',    n:'單字',    i:'🔤',d:'看英文選中文、看中文選英文，四選一。答對升級、答錯降級，自動找到適合你的程度。'}
+  {k:'vocab',    n:'單字',    i:'🔤',d:'看英文選中文、看中文選英文，四選一。答對升級、答錯降級，自動找到適合你的程度。'},
+  {k:'quick',    n:'即時回應',i:'⚡',d:'對方用英文跟你搭話，你回應他。打字模式不限時間，先學會怎麼回；開口模式要 5 秒內開口，練反應速度。整回合結束後 AI 一次幫你檢討。'}
 ];
 const isSentMode=k=>SENT_MODES.includes(k);
 let F={mode:'translate',cat:'all',scene:'all',lv:'all'};
-let ROUND={wrongOnly:false};
+let ROUND={wrongOnly:false,review:false};
 
 function scenesFor(cat){
   const set=new Set(allItems().filter(i=>cat==='all'||i.cat===cat).map(i=>i.sc));
@@ -1404,7 +1512,7 @@ function modePassHtml(items,cur){
   const done=items.filter(i=>isDone(i.id)).length, pct=items.length?Math.round(done/items.length*100):0;
   return `<button class="gradRow" onclick="showDoneList()" style="display:flex;align-items:center;gap:8px;width:100%;padding:9px 12px;margin:0 0 10px;border:1px solid var(--ac);border-radius:12px;background:var(--bg2);color:inherit;font:inherit;text-align:left;cursor:pointer">
     <span style="font-size:20px">🎓</span>
-    <span style="flex:1"><b>四個模式全過：${done} / ${items.length} 句</b><span class="tiny">（${pct}%）</span><br><span class="tiny">中翻英、聽力、填空、重組都過＝畢業，不會再出題</span></span>
+    <span style="flex:1"><b>四個模式全過：${done} / ${items.length} 句</b><span class="tiny">（${pct}%）</span><br><span class="tiny">中翻英、聽力、填空、重組都過＝畢業；之後 ${REV_DAYS.join('、')} 天各抽考一次，都過就永久畢業</span></span>
     <span class="tiny">看清單 ›</span></button>
   <div class="tiny" style="margin:2px 0 6px">各模式已過幾句</div>
   <div style="display:grid;grid-template-columns:repeat(${SENT_MODES.length},1fr);gap:6px;text-align:center">`+
@@ -1478,16 +1586,22 @@ function renderHome(){
     $('#confuseChip').onclick=()=>{ S.set.buildConfuse=!S.set.buildConfuse; save(); renderHome(); };
   } else bo.style.display='none';
 
-  const voc=F.mode==='vocab';
+  const voc=F.mode==='vocab', qk=F.mode==='quick';
   $('#vocCard').style.display=voc?'':'none';
-  $('#scopeCard').style.display=voc?'none':'';
+  $('#quickCard').style.display=qk?'':'none';
+  $('#scopeCard').style.display=(voc||qk)?'none':'';
   $('#sToday').textContent=S.log[today()]||0;
   $('#streakPill').textContent='🔥 '+(S.streak||0)+' 天';
   renderGoals();
   const wn=wrongIds().length;
-  $('#wrongCard').style.display = (wn&&!voc)?'':'none';
+  $('#wrongCard').style.display = (wn&&!voc&&!qk)?'':'none';
   $('#wrongN').textContent = wn?`（${wn}）`:'';
+  const rv=revDueItems().length;
+  $('#revCard').style.display = rv ? '' : 'none';
+  $('#revN').textContent = rv ? `（${rv} 句到期）` : '';
+  $('#revInfo').textContent = `畢業的句子在 ${REV_DAYS.join('、')} 天後各抽考一次，每題隨機一種模式。第一次作答 ${PASS_AT} 分以上就過；沒過的會回到一般練習重新練。`;
   if(voc){ renderVocHome(); return; }
+  if(qk){ renderQuickHome(); return; }
 
   // 分類
   const cats=[['all','全部'],['daily','日常'],['travel','旅遊'],['vocab','單字強化']];
@@ -1570,7 +1684,7 @@ $('#btnWrongRun').onclick=()=>{
   const left=todoIn(allItems().filter(i=>ids.includes(i.id)),F.mode);
   if(!left.length) return toast(`錯題本裡的句子「${MODES.find(m=>m.k===F.mode).n}」都過了，換個模式複習吧`);
   Q=shuffle(left).slice(0,+S.set.len);
-  qi=0; ROUND.wrongOnly=true; roundLogged.clear();
+  qi=0; ROUND.wrongOnly=true; ROUND.review=false; roundLogged.clear();
   $('#pHome').style.display='none'; $('#pRun').style.display='';
   step();
 };
@@ -1592,20 +1706,34 @@ $('#btnWrongList').onclick=()=>{
   $$('#wlist [data-wd]').forEach(b=>b.onclick=()=>{ wrongDel(b.dataset.wd); closeSheet(); renderHome(); toast('已移除'); });
 };
 
+$('#btnRevRun').onclick=()=>{
+  const due=revDueItems();
+  if(!due.length) return toast('目前沒有到期的畢業複習');
+  ROUND.prevMode = F.mode;                          // 複習完回到原本的模式
+  Q=due.slice(0,+S.set.len).map(i=>Object.assign({},i,{rm:SENT_MODES[Math.floor(Math.random()*SENT_MODES.length)]}));
+  Q=shuffle(Q);
+  qi=0; ROUND.wrongOnly=false; ROUND.review=true; ROUND.revSnap={}; roundLogged.clear();
+  $('#pHome').style.display='none'; $('#pRun').style.display='';
+  step();
+};
+
 let Q=[],qi=0,cur=null;
 let roundLogged=new Set();     // 這一回合已計入「今日練習」的題目；重答同一題不重複計
 $('#btnStart').onclick=()=>{
   if(F.mode==='vocab') return startVocab();
+  if(F.mode==='quick') return startQuick();
   const p=pool();
   if(!todoIn(p,F.mode).length) return toast('這個範圍沒有還沒過的句子');
   Q=pickRound(p,+S.set.len);
-  qi=0; ROUND.wrongOnly=false; roundLogged.clear();
+  qi=0; ROUND.wrongOnly=false; ROUND.review=false; roundLogged.clear();
   $('#pHome').style.display='none'; $('#pRun').style.display='';
   step();
 };
 $('#btnQuit').onclick=endRound;
 function endRound(){
   stopListen(); if('speechSynthesis' in window) speechSynthesis.cancel();
+  if(ROUND.review){ F.mode=ROUND.prevMode||'translate'; ROUND.review=false; }
+  ROUND.qtok=null; clearInterval(QT.timer);
   $('#pRun').style.display='none'; $('#pHome').style.display='';
   renderHome(); window.scrollTo(0,0);
   if(syncOn()&&S.sync.auto) syncNow(true);      // 練完一回合就悄悄上傳
@@ -1637,11 +1765,14 @@ function step(){
   if(qi>=Q.length) return finishRound();
   if(F.mode==='vocab' && !Q[qi]) Q[qi]=vocNext();
   cur=Q[qi];
+  if(ROUND.review && cur) F.mode=cur.rm;            // 畢業複習：每題各自的模式
+  $('#btnTrash').style.display = F.mode==='quick' ? 'none' : '';
   $('#cStage').classList.remove('typing');
   $('#progBar').style.width=(qi/Q.length*100)+'%';
   $('#btnPrev').disabled = qi===0;
   if(F.mode==='vocab') return stepVocab();
-  $('#cScene').textContent=`${ROUND.wrongOnly?'錯題本　·　':''}${qi+1} / ${Q.length}　·　${cur.sc}　·　${'★'.repeat(cur.lv||1)}`;
+  if(F.mode==='quick') return stepQuick();
+  $('#cScene').textContent=`${ROUND.wrongOnly?'錯題本　·　':''}${ROUND.review?'🔁 畢業複習・'+MODES.find(m=>m.k===F.mode).n+'　·　':''}${qi+1} / ${Q.length}　·　${cur.sc}　·　${'★'.repeat(cur.lv||1)}`;
   if(F.mode==='build') stepBuild();
   else if(F.mode==='cloze') stepCloze();
   else stepSpeak();
@@ -1716,13 +1847,15 @@ $('#btnTrashList').onclick=()=>{
 };
 
 function finishRound(){
+  if(F.mode==='quick') return quickFinish();
   $('#progBar').style.width='100%';
   const n=Q.length;
   $('#btnPrev').disabled=false;
   $('#cScene').textContent='完成';
   $('#cStage').innerHTML=`<div style="font-size:44px">🎉</div><div class="zh" style="margin-top:8px">這回合 ${n} 題完成</div><p class="muted">連續學習 ${S.streak} 天</p>`;
   $('#cControls').innerHTML=`<button class="btn pri full" id="againBtn">再來一回合</button>`;
-  $('#againBtn').onclick=()=>{ endRound(); $('#btnStart').click(); };
+  const wasReview=ROUND.review;
+  $('#againBtn').onclick=()=>{ endRound(); if(wasReview) $('#btnRevRun').click(); else $('#btnStart').click(); };
 }
 
 /* 過關提示：每次作答後都顯示這句在這個模式的過關狀態 */
@@ -1730,13 +1863,18 @@ function passNote(res,id,mode){
   if(!SENT_MODES.includes(mode)) return '';
   const n=MODES.find(m=>m.k===mode).n, cnt=`這句已過 ${passCount(id)} / 4 種練習`;
   const p=(c,t)=>`<p class="tiny" style="text-align:center;color:${c};margin-top:10px">${t}</p>`;
-  if(res==='done') return p('var(--ac)','🎓 四種練習都過了，這句畢業！之後不會再出現');
+  if(res==='rev-ok')      return p('var(--ac)',`🔁 畢業複習通過！下次抽考在 ${REV_DAYS[revOf(id).s]} 天後`);
+  if(res==='rev-forever') return p('var(--ac)','🏆 三次複習都過了，這句永久畢業！');
+  if(res==='rev-fail')    return p('var(--warn)',`這次複習沒過，「${n}」要重新練過，之後會回到一般練習`);
+  if(ROUND.review)        return p('var(--tx3)','🔁 畢業複習只算第一次作答');
+  if(res==='done') return p('var(--ac)',`🎓 四種練習都過了，這句畢業！${REV_DAYS[0]} 天後會抽考一次`);
   if(res==='new')  return p('var(--ac)',`✅「${n}」過關　·　${cnt}`);
   if(passOf(id)[mode]) return p('var(--ac)',`✅「${n}」之前已過關　·　${cnt}`);
   return p('var(--tx3)',`「${n}」還沒過關（第一次作答 ${PASS_AT} 分以上才算）　·　${cnt}`);
 }
 /* 第一次作答且 ≥90 分就記為這個模式過關 */
-const tryPass=(id,acc,ok=true)=> ok && acc>=PASS_AT ? markPass(id,F.mode) : '';
+const tryPass=(id,acc,ok=true)=> ROUND.review ? revRecord(id,F.mode,ok&&acc>=PASS_AT)
+  : (ok && acc>=PASS_AT ? markPass(id,F.mode) : '');
 
 /* ---- 口說類：中翻英、聽力 ---- */
 let typeSticky=false;                // 按過「用打的」就一直用打的，直到按「改用說的」
@@ -1849,7 +1987,7 @@ function showResult(said,forced){
     grade(cur.id,acc);
     if(S.scores.length) S.scores[S.scores.length-1]=acc; else S.scores.push(acc);
     wrongDel(cur.id);
-    passRes=markPass(cur.id,F.mode);
+    passRes=ROUND.review ? revOverride(cur.id,F.mode) : markPass(cur.id,F.mode);
   }else if(firstTry){
     grade(cur.id,acc);
     S.scores.push(acc); if(S.scores.length>100) S.scores.shift();
@@ -2222,6 +2360,322 @@ function stepBuild(){
 }
 
 /* ======================================================================
+   即時回應：對方用英文搭話，聽完 5 秒內開口回
+   ---------------------------------------------------------------------
+   有 AI 金鑰：一回合只打兩次 AI —— 開始時一次出完所有題目（含參考回答），
+   結束時一次檢討全部回答，很省免費額度。沒有金鑰或 AI 失敗：改用題庫裡的問句。
+   反應時間＝題目唸完 → 第一次辨識到你的聲音（或打下第一個字）。
+   ====================================================================== */
+const Q_TOPICS=[['mix','隨機','any everyday situation (mix them up)'],['chat','閒聊','small talk with a friend, classmate or neighbor'],
+  ['food','餐廳點餐','a restaurant, café or fast-food counter'],['travel','旅遊交通','travel: airport, hotel, train, taxi, sightseeing'],
+  ['shop','購物','shopping: clothes, groceries, convenience store'],['school','學校','school and classes'],
+  ['work','工作','a part-time job or the office'],['help','問路求助','asking for or giving directions and help']];
+const Q_LV=[['1','入門'],['2','中等'],['3','進階']];
+const Q_LIMIT=5000;
+let QT={t0:0,first:0,ms:0,timer:null};
+const qTopic=()=>Q_TOPICS.find(t=>t[0]===S.set.quick.topic)||Q_TOPICS[0];
+const qTyping=()=>S.set.quick.input!=='speak';
+const Q_IN=[['type','⌨️ 打字・不限時'],['speak','🎤 開口・5 秒']];
+
+function renderQuickHome(){
+  const q=S.set.quick;
+  $('#qTopic').innerHTML=Q_TOPICS.map(([k,n])=>`<button class="chip ${q.topic===k?'on':''}" data-qt="${k}">${n}</button>`).join('');
+  $$('#qTopic .chip').forEach(c=>c.onclick=()=>{ q.topic=c.dataset.qt; save(); renderHome(); });
+  $('#qLv').innerHTML=Q_LV.map(([k,n])=>`<button class="chip ${q.lv===k?'on':''}" data-ql="${k}">${n}</button>`).join('');
+  $$('#qLv .chip').forEach(c=>c.onclick=()=>{ q.lv=c.dataset.ql; save(); renderHome(); });
+  $('#qIn').innerHTML=Q_IN.map(([k,n])=>`<button class="chip ${(q.input||'type')===k?'on':''}" data-qi="${k}">${n}</button>`).join('');
+  $$('#qIn .chip').forEach(c=>c.onclick=()=>{ q.input=c.dataset.qi; save(); renderHome(); });
+  $('#qInInfo').textContent = qTyping()
+    ? '看到對方說的話，用打字回應，沒有時間限制。不知道怎麼回可以先按「💡 怎麼回」看參考回答，再用自己的話打一次。'
+    : '先只播聲音，唸完開始倒數 5 秒，看你多快開口。適合可以出聲的時候練。';
+  const rt=S.qrt||[];
+  if(qTyping()){
+    const total=Object.values(S.mlog||{}).reduce((a,d)=>a+((d&&d.quick)||0),0);
+    $('#sDueL').textContent='今日回應'; $('#sDue').textContent=doneOf('quick');
+    $('#sMastL').textContent='累計回應'; $('#sMastered').textContent=total;
+    $('#sAvgL').textContent='開口平均反應'; $('#sAvg').textContent=rt.length?(rt.reduce((a,b)=>a+b,0)/rt.length/1000).toFixed(1)+'s':'–';
+  }else{
+    const fast=rt.filter(x=>x<=Q_LIMIT).length;
+    $('#sDueL').textContent='平均反應'; $('#sDue').textContent=rt.length?(rt.reduce((a,b)=>a+b,0)/rt.length/1000).toFixed(1)+'s':'–';
+    $('#sMastL').textContent='最快反應'; $('#sMastered').textContent=rt.length?(Math.min(...rt)/1000).toFixed(1)+'s':'–';
+    $('#sAvgL').textContent='5 秒內';   $('#sAvg').textContent=rt.length?Math.round(fast/rt.length*100)+'%':'–';
+  }
+  $('#sModePass').innerHTML='';
+  $('#poolInfo').textContent = hasKey()
+    ? `一回合 ${S.set.len} 句，AI 會依情境出題，結束後一次檢討（整回合只用 2 次 AI）`
+    : '還沒設定 AI 金鑰：先用題庫裡的問句練，沒有參考回答和 AI 檢討';
+  $('#btnStart').disabled=false;
+}
+
+async function quickGen(n){
+  const t=qTopic(), lv=S.set.quick.lv;
+  const len= lv==='1'?'4 to 8': lv==='2'?'6 to 12':'9 to 16';
+  const txt=await ai([{role:'user',content:
+`You are an English speaking coach for a Taiwanese learner (native language: Traditional Chinese), level: ${Q_LV.find(x=>x[0]===lv)[1]} (${lv==='1'?'beginner, A2':lv==='2'?'intermediate, B1':'upper-intermediate, B2'}).
+Write ${n} different things a native English speaker would naturally say TO the learner in this setting: ${t[2]}.
+Each must invite a spoken reply (a question, an offer, a comment that needs a response). Natural spoken English, ${len} words each, no names.
+For each, give the Traditional Chinese meaning (Taiwan usage) and 2 short, natural sample replies at the learner's level.
+Output ONLY a JSON array, no other text:
+[{"q":"...","zh":"...","ex":["...","..."]}]`}],{max:1800,temperature:0.9});
+  const arr=jsonFrom(txt);
+  const now=Date.now().toString(36);
+  return (Array.isArray(arr)?arr:[]).filter(x=>x&&x.q).slice(0,n)
+    .map((x,i)=>({id:'q'+now+i,q:String(x.q),zh:String(x.zh||''),ex:(x.ex||[]).map(String).slice(0,3)}));
+}
+function quickFromBank(n){
+  const t=S.set.quick.topic, lv=+S.set.quick.lv;
+  let src=allItems().filter(i=>/\?\s*$/.test(i.en)&&!inTrash(i.id));
+  const byCat=src.filter(i=>t==='travel'||t==='food'||t==='shop' ? i.cat==='travel' : t==='mix' ? true : i.cat==='daily');
+  if(byCat.length>=n) src=byCat;
+  const byLv=src.filter(i=>(i.lv||1)===lv);
+  if(byLv.length>=n) src=byLv;
+  return shuffle(src.slice()).slice(0,n).map(i=>({id:'qb:'+i.id,q:i.en,zh:i.zh,ex:[]}));
+}
+
+async function startQuick(){
+  const n=+S.set.len, tok=ROUND.qtok={};
+  Q=[]; qi=0; ROUND.wrongOnly=false; ROUND.review=false; ROUND.quick=[]; roundLogged.clear();
+  $('#pHome').style.display='none'; $('#pRun').style.display='';
+  $('#btnTrash').style.display='none'; $('#btnPrev').disabled=true;
+  $('#progBar').style.width='0%';
+  $('#cScene').textContent='⚡ 即時回應';
+  $('#cControls').innerHTML='';
+  let items=null, note='';
+  if(hasKey()){
+    $('#cStage').innerHTML='<div class="muted"><span class="spin"></span> AI 正在準備「'+esc(qTopic()[1])+'」的題目…</div>';
+    try{ items=await quickGen(n); }catch(e){ note='AI 出題失敗（'+e.message+'），先用題庫裡的問句練'; }
+    if(ROUND.qtok!==tok) return;               // 等待中按了「結束」
+  }
+  if(!items||!items.length) items=quickFromBank(n);
+  if(!items.length){ toast('題庫裡找不到問句'); return endRound(); }
+  if(note) toast(note,4000);
+  Q=items; step();
+}
+
+/* 打字模式：直接看到對方說的話，沒有倒數；不會回可以先看參考回答 */
+function stepQuickType(){
+  clearInterval(QT.timer); QT={t0:0,first:0,ms:0,timer:null,hint:false};
+  $('#cScene').textContent=`⌨️ 即時回應　·　${qTopic()[1]}　·　${qi+1} / ${Q.length}`;
+  $('#cStage').innerHTML=`
+    <div class="tiny">對方說</div>
+    <div class="en" style="margin-top:6px">${esc(cur.q)}</div>
+    <div id="qZh"></div>
+    <div id="qHint" style="text-align:left"></div>`;
+  $('#cControls').innerHTML=`
+    <div class="card">
+      <textarea id="qAns" rows="2" placeholder="用英文回他…（Enter 送出）" autocapitalize="sentences" autocorrect="off" spellcheck="false"></textarea>
+      <button class="btn pri full" id="qSend" style="margin-top:10px">送出</button>
+      <div class="row wrap" style="margin-top:12px;justify-content:center">
+        <button class="btn sm" id="btnPlay">🔊 聽</button>
+        ${cur.zh?`<button class="btn sm" id="btnZh">🀄 看中文</button>`:''}
+        <button class="btn sm" id="btnHint">💡 怎麼回</button>
+      </div>
+    </div>
+    <button class="btn gho full sm" id="btnSkip" style="color:var(--tx3)">跳過這題</button>`;
+  const ta=$('#qAns');
+  const go=()=>{ const v=ta.value.trim(); if(!v) return; ta.blur(); quickResult(v); };
+  $('#qSend').onclick=go;
+  ta.addEventListener('keydown',e=>{ if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){ e.preventDefault(); go(); } });
+  // 按旁邊的按鈕時游標留在輸入框，看完提示可以直接接著打
+  $$('#cControls .row .btn').forEach(b=>b.addEventListener('mousedown',e=>e.preventDefault()));
+  $('#btnPlay').onclick=()=>speak(cur.q);
+  const zb=$('#btnZh'); if(zb) zb.onclick=()=>{ $('#qZh').innerHTML=`<div class="zh" style="font-size:15px;color:var(--tx2);margin-top:6px">${esc(cur.zh)}</div>`; zb.disabled=true; };
+  $('#btnHint').onclick=()=>{
+    QT.hint=true; $('#btnHint').disabled=true;
+    $('#qHint').innerHTML = cur.ex&&cur.ex.length
+      ? `<div class="note">💡 可以這樣回（看完試著用自己的話打一次）<br>${cur.ex.map((e,k)=>`<span style="display:block;margin-top:6px"><button class="btn sm gho" style="padding:2px 7px" data-qh="${k}">🔊</button> <b>${esc(e)}</b></span>`).join('')}</div>`
+      : `<div class="note">這題沒有參考回答（沒有 AI 金鑰時是用題庫的問句出題）。可以先按「🀄 看中文」確定意思，再試著回一句。</div>`;
+    $$('#qHint [data-qh]').forEach(b=>b.onclick=()=>speak(cur.ex[+b.dataset.qh]));
+  };
+  $('#btnSkip').onclick=()=>{ qi++; step(); };
+  ta.focus({preventScroll:true});      // 在點擊當下呼叫，iPhone 才會跳鍵盤
+}
+
+function stepQuick(){
+  if(qTyping()) return stepQuickType();
+  clearInterval(QT.timer); QT={t0:0,first:0,ms:0,timer:null};
+  $('#cScene').textContent=`⚡ 即時回應　·　${qTopic()[1]}　·　${qi+1} / ${Q.length}`;
+  $('#cStage').innerHTML=`
+    <div class="muted" id="qState">🎧 仔細聽…</div>
+    <div class="en hidden" id="qText" style="margin-top:12px">${esc(cur.q)}</div>
+    <div class="prog" style="margin-top:18px;height:6px"><i id="qBar" style="width:100%;transition:none"></i></div>
+    <div class="tiny" id="qClock" style="margin-top:6px">&nbsp;</div>`;
+  $('#cControls').innerHTML=`
+    <div class="card">
+      <div class="mic" id="micBtn"><svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3z"/><path d="M19 11a1 1 0 1 0-2 0 5 5 0 0 1-10 0 1 1 0 1 0-2 0 7 7 0 0 0 6 6.92V21H8a1 1 0 1 0 0 2h8a1 1 0 1 0 0-2h-3v-3.08A7 7 0 0 0 19 11z"/></svg></div>
+      <p class="muted" id="micHint" style="text-align:center;margin:11px 0 0">聽完馬上點麥克風回答</p>
+      <div class="row wrap" style="margin-top:14px;justify-content:center">
+        <button class="btn sm" id="btnPlay">🔊 再聽</button>
+        <button class="btn sm" id="btnPeek">👁 看文字</button>
+        <button class="btn sm" id="btnType">⌨️ 用打的</button>
+      </div>
+    </div>
+    <button class="btn gho full sm" id="btnSkip" style="color:var(--tx3)">跳過這題</button>`;
+  const play=()=>{ $('#qState').textContent='🎧 仔細聽…'; speak(cur.q,{onEnd:quickClock}); };
+  $('#btnPlay').onclick=play;
+  $('#btnPeek').onclick=()=>{ $('#qText').classList.remove('hidden');
+    if(cur.zh && !$('#qZh')) $('#qText').insertAdjacentHTML('afterend',`<div class="zh" id="qZh" style="font-size:15px;color:var(--tx2);margin-top:6px">${esc(cur.zh)}</div>`); };
+  $('#btnType').onclick=()=>{
+    const card=$('#micBtn').closest('.card');
+    typeInline({stage:$('#cStage'),card,mic:$('#micBtn'),hint:$('#micHint'),btn:$('#btnType'),onSubmit:quickResult});
+    typeSticky=!!card.querySelector('.tyBox');
+    const ta=card.querySelector('.tyBox textarea'); if(ta) ta.addEventListener('input',quickStarted,{once:true});
+  };
+  $('#btnSkip').onclick=()=>{ clearInterval(QT.timer); qi++; step(); };
+  $('#micBtn').onclick=quickMic;
+  if(!srSupported) $('#micHint').innerHTML='<span style="color:var(--warn)">這個瀏覽器不支援語音辨識，請用「⌨️ 用打的」</span>';
+  setTimeout(play,260);
+  if(typeSticky) $('#btnType').click();
+}
+/* 題目唸完開始計時（再聽一次就重新計時，直到你開口） */
+function quickClock(){
+  if(QT.first || !$('#qBar')) return;
+  clearInterval(QT.timer);
+  QT.t0=performance.now();
+  $('#qState').textContent='⏱ 換你說！';
+  QT.timer=setInterval(()=>{
+    const bar=$('#qBar'), clk=$('#qClock');
+    if(!bar){ clearInterval(QT.timer); return; }
+    const el=performance.now()-QT.t0, left=Math.max(0,1-el/Q_LIMIT);
+    bar.style.width=(left*100)+'%';
+    bar.style.background= left>0.4?'':left>0?'var(--warn)':'var(--bad)';
+    clk.textContent= el<=Q_LIMIT ? (el/1000).toFixed(1)+' 秒' : `${(el/1000).toFixed(1)} 秒　超過 5 秒了，還是說說看`;
+  },100);
+}
+function quickStarted(){
+  if(QT.first) return;
+  QT.first=performance.now();
+  if(!QT.t0) QT.t0=QT.first;                 // 還沒唸完就搶答
+  QT.ms=QT.first-QT.t0;
+  clearInterval(QT.timer);
+  const st=$('#qState'); if(st) st.textContent=`開口了：${(QT.ms/1000).toFixed(1)} 秒`;
+}
+function quickMic(){
+  const btn=$('#micBtn'), hint=$('#micHint');
+  if(recActive){ stopListen(); return; }
+  if('speechSynthesis' in window) speechSynthesis.cancel();
+  if(!QT.t0) QT.t0=performance.now();
+  btn.classList.add('rec'); hint.textContent='聽你說…（說完再點一次）';
+  listen({
+    onPartial:t=>{ if(t) quickStarted(); hint.textContent=t||'聽你說…'; },
+    onDone:t=>{
+      btn.classList.remove('rec');
+      if(!t){ hint.textContent='沒聽到聲音，再試一次'; return; }
+      quickResult(t);
+    },
+    onError:e=>{
+      btn.classList.remove('rec');
+      hint.innerHTML = e==='not-allowed'
+        ? '<span style="color:var(--bad)">麥克風被拒絕。到 設定 → Safari → 麥克風 允許，或直接用打字</span>'
+        : e==='no-speech' ? '沒聽到聲音，再點一次試試'
+        : '<span style="color:var(--warn)">辨識失敗（'+esc(e)+'），可改用打字</span>';
+    }
+  });
+}
+const quickBadge=ms=> ms<=2000?['⚡ 秒回','var(--ac)'] : ms<=Q_LIMIT?['👍 5 秒內','var(--ac)'] : ['🐢 超過 5 秒','var(--warn)'];
+function quickResult(said){
+  clearInterval(QT.timer);
+  const typed=qTyping();
+  if(!typed && !QT.first) quickStarted();
+  const ms= typed ? null : Math.round(QT.ms||0);
+  const prev=(ROUND.quick||[]).find(x=>x.id===cur.id);
+  if(prev){ prev.said=said; if(QT.hint) prev.hint=true; }   // 同一題重答：更新回答，反應時間照第一次算
+  else{
+    ROUND.quick.push({id:cur.id,q:cur.q,zh:cur.zh,said,ms,hint:!!QT.hint});
+    if(!typed) S.qrt=(S.qrt||[]).concat(ms).slice(-50);
+    bumpLog();
+  }
+  save();
+  const r=prev||ROUND.quick[ROUND.quick.length-1];
+  const [bt,bc]= r.ms==null ? ['✍️ 已送出','var(--ac)'] : quickBadge(r.ms);
+  $('#cStage').innerHTML=`
+    <div class="score">${r.ms==null?'':`<b style="color:${bc};font-size:34px">${(r.ms/1000).toFixed(1)}s</b>`}<span style="${r.ms==null?'color:var(--ac);font-weight:700':''}">${bt}</span></div>
+    <div style="margin-top:14px;text-align:left">
+      <div class="tiny">對方說</div><div style="font-weight:600">${esc(cur.q)}</div>
+      ${cur.zh?`<div class="muted" style="font-size:14px">${esc(cur.zh)}</div>`:''}
+      <div class="tiny" style="margin-top:10px">你回</div><div>${esc(said)}</div>
+      ${cur.ex&&cur.ex.length?`<div class="tiny" style="margin-top:10px">也可以這樣回</div>
+        ${cur.ex.map((e,k)=>`<div class="row" style="gap:8px;margin-top:4px"><button class="btn sm gho" style="padding:4px 8px" data-qx="${k}">🔊</button><span class="muted">${esc(e)}</span></div>`).join('')}`:''}
+    </div>`;
+  $$('#cStage [data-qx]').forEach(b=>b.onclick=()=>speak(cur.ex[+b.dataset.qx]));
+  $('#cControls').innerHTML=`
+    <div class="row" style="margin-bottom:10px">
+      <button class="btn grow" id="rPlay">🔊 再聽題目</button>
+      <button class="btn grow" id="rRetry">🔁 換個說法再答</button>
+    </div>
+    <button class="btn pri full" id="rNext">下一題 →</button>`;
+  $('#rPlay').onclick=()=>speak(cur.q);
+  $('#rRetry').onclick=()=>stepQuick();
+  $('#rNext').onclick=()=>{ qi++; step(); window.scrollTo(0,0); };
+}
+
+function quickFinish(){
+  $('#progBar').style.width='100%';
+  $('#cScene').textContent='⚡ 即時回應　·　完成';
+  const list=ROUND.quick||[], spoken=list.filter(x=>x.ms!=null), hints=list.filter(x=>x.hint).length;
+  const avg=spoken.length?spoken.reduce((a,b)=>a+b.ms,0)/spoken.length:0, fast=spoken.filter(x=>x.ms<=Q_LIMIT).length;
+  $('#cStage').innerHTML=`<div style="font-size:44px">🎉</div>
+    <div class="zh" style="margin-top:8px">回答了 ${list.length} 句</div>
+    ${spoken.length?`<p class="muted">平均 ${(avg/1000).toFixed(1)} 秒開口　·　${fast} / ${spoken.length} 句在 5 秒內</p>`:''}
+    ${hints?`<p class="muted">其中 ${hints} 句先看了參考回答</p>`:''}
+    <div id="qReview" style="text-align:left"></div>`;
+  $('#cControls').innerHTML=`<button class="btn pri full" id="againBtn">再來一回合</button>`;
+  $('#againBtn').onclick=()=>{ endRound(); $('#btnStart').click(); };
+  if(!list.length) return;
+  if(!hasKey()){ $('#qReview').innerHTML='<p class="tiny" style="text-align:center">到「我的 → AI 設定」填好金鑰，就能拿到 AI 檢討和參考回答</p>'; return; }
+  quickReview(list);
+}
+async function quickReview(list){
+  const box=$('#qReview'), tok=ROUND.qtok;
+  box.innerHTML='<div class="note" style="color:var(--blue);background:rgba(96,165,250,.09)"><span class="spin"></span> AI 正在檢討你的回答…</div>';
+  try{
+    const J=jsonFrom(await ai([{role:'user',content:
+`學生（母語繁體中文，程度：${Q_LV.find(x=>x[0]===S.set.quick.lv)[1]}）在練「聽到英文馬上開口回應」。
+以下是對方說的話和學生的回答。${list.some(x=>x.ms!=null)
+  ? '回答是語音辨識轉成的文字：標點、大小寫不用管，可能有辨識錯字，請盡量推測原意，不要因為辨識錯誤扣分。'
+  : '回答是學生自己打字的：拼字錯誤也請在 tip 裡指出，標點和大小寫不用管。'}
+
+${list.map((x,i)=>`${i+1}. 對方：${x.q}\n   學生：${x.said}`).join('\n')}
+
+請逐題判斷回答是否切題、自然。
+- ok：切題而且沒有明顯文法錯誤就是 true
+- better：一個更自然的回答（保留學生想表達的意思，程度不要超過學生太多；如果學生已經很好，就給另一種同樣自然的說法）
+- zh：better 的繁體中文意思（台灣用語）
+- tip：繁體中文短評，25 字內，具體指出問題或優點
+只輸出 JSON 陣列，順序同上，不要其他文字：
+[{"ok":true,"better":"...","zh":"...","tip":"..."}]`}],{max:2200,temperature:0.3}));
+    if(ROUND.qtok!==tok || !box.isConnected) return;
+    const rows=(Array.isArray(J)?J:[]).slice(0,list.length);
+    const good=rows.filter(r=>r&&r.ok).length;
+    box.innerHTML=`<h3 style="margin:18px 0 6px">🤖 AI 檢討　<span class="tiny">${good} / ${list.length} 句切題又自然</span></h3>`+
+      rows.map((r,i)=>{ const x=list[i]; if(!r||!x) return '';
+        return `<div class="item" style="display:block">
+          <div class="tiny">${r.ok?'✅':'⚠️'} 對方：${esc(x.q)}</div>
+          <div style="margin-top:3px">你：<span class="muted">${esc(x.said)}</span></div>
+          ${r.better?`<div class="row" style="gap:8px;margin-top:5px;align-items:flex-start">
+            <button class="btn sm gho" style="padding:4px 8px" data-qs="${i}">🔊</button>
+            <div style="flex:1"><b>${esc(r.better)}</b>${r.zh?`<br><small class="muted">${esc(r.zh)}</small>`:''}</div>
+            ${r.zh?`<button class="btn sm gho" style="padding:4px 8px" data-qa="${i}" title="收進中翻英練習">➕</button>`:''}</div>`:''}
+          ${r.tip?`<div class="tiny" style="margin-top:4px;color:${r.ok?'var(--ac)':'var(--warn)'}">${esc(r.tip)}</div>`:''}
+        </div>`; }).join('')+
+      `<p class="tiny" style="margin-top:8px">按 ➕ 可以把更自然的說法收進題庫，之後在中翻英等模式練</p>`;
+    $$('#qReview [data-qs]').forEach(b=>b.onclick=()=>speak(rows[+b.dataset.qs].better));
+    $$('#qReview [data-qa]').forEach(b=>b.onclick=()=>{
+      const r=rows[+b.dataset.qa];
+      if(allItems().some(x=>norm(x.en)===norm(r.better))) return toast('這句已經在題庫裡了');
+      const wc=r.better.split(/\s+/).length;
+      S.custom.push({id:'k'+Date.now().toString(36)+b.dataset.qa,en:r.better,zh:r.zh,cat:'daily',sc:'即時回應',
+        lv:wc>14?3:wc>8?2:1,note:'回應：'+list[+b.dataset.qa].q.slice(0,80)});
+      save(); b.disabled=true; b.textContent='✓'; toast('已加入題庫 ✅');
+    });
+  }catch(e){
+    if(box.isConnected) box.innerHTML=`<div class="note" style="color:var(--bad)">AI 檢討失敗：${esc(e.message)}</div>
+      <button class="btn sm full" id="qRetry" style="margin-top:8px">再試一次</button>`;
+    const rb=$('#qRetry'); if(rb) rb.onclick=()=>quickReview(list);
+  }
+}
+
+/* ======================================================================
    單字練習（第五種模式，只有單字、沒有句子）
    ---------------------------------------------------------------------
    字庫在 words.js，分級照大考中心 Level 1～6。
@@ -2317,7 +2771,7 @@ function renderVocHome(){
 }
 function startVocab(){
   Q=new Array(+S.set.len).fill(null);
-  qi=0; ROUND.wrongOnly=false; roundLogged.clear();
+  qi=0; ROUND.wrongOnly=false; ROUND.review=false; roundLogged.clear();
   $('#pHome').style.display='none'; $('#pRun').style.display='';
   step();
 }
@@ -3734,16 +4188,8 @@ function renderMe(){
     </div>`).join('');
   $$('#repList .item').forEach(el=>el.onclick=()=>showReport(reps[+el.dataset.r]));
 
-  // 近 12 週熱力圖
-  const days=84, cells=[];
-  const max=Math.max(1,...Object.values(S.log));
-  for(let i=days-1;i>=0;i--){
-    const d=new Date(Date.now()-i*864e5).toLocaleDateString('sv');
-    const v=S.log[d]||0, a=v?0.22+0.78*Math.min(1,v/max):0;
-    cells.push(`<div title="${d}：${v} 題" style="width:100%;padding-bottom:100%;border-radius:3px;background:${v?`rgba(74,222,128,${a})`:'var(--bg2)'}"></div>`);
-  }
-  $('#heat').innerHTML=`<div class="tiny" style="margin-bottom:7px">最近 12 週</div>
-    <div style="display:grid;grid-template-columns:repeat(14,1fr);gap:4px">${cells.join('')}</div>`;
+  $('#heat').innerHTML=heatHtml();
+  wireHeat($('#heat'));
 
   $('#verLine').textContent='版本 '+APPVER;
   renderBackup();
@@ -3764,13 +4210,13 @@ const PROV_HELP={
     2. 用 Google 帳號登入 → <b>Create API key</b><br>
     3. 複製整串貼到下面（<b>AIza…</b> 或 <b>AQ.…</b> 開頭都對）<br>
     4. 按「測試連線」<br>
-    <span style="color:var(--warn)">免費層每天有次數上限，超過隔天重置。若某個模型顯示不可用，App 會自動換一個能用的。Google 可能會拿免費層的內容改進產品，所以聊天時別提敏感的事。</span>`,
+    <span style="color:var(--warn)">免費層每個模型各自有每分鐘、每天的次數上限，超過隔天重置。某個模型額度用完時，App 會先借用其他模型；模型被停用時會自動換一個能用的。Google 可能會拿免費層的內容改進產品，所以聊天時別提敏感的事。</span>`,
   anthropic:`<b>品質最好，但要付費。</b><br>
     1. 開 <b>console.anthropic.com</b> 註冊登入<br>
     2. 左側 <b>API keys</b> → <b>Create Key</b> → 複製 <b>sk-ant-</b> 開頭那串<br>
     3. 左側 <b>Billing</b> 儲值（最低約 5 美金，<b style="color:var(--warn)">沒儲值金鑰會一直顯示無效</b>）<br>
     4. 貼到下面 → 按「測試連線」<br>
-    <span class="muted">注意：Claude Pro／Max 訂閱不含 API 額度，這是兩套獨立計費。單句判斷約 0.02 元台幣，一份檢討報告約 0.3 元。</span>`
+    <span class="muted">注意：Claude Pro／Max 訂閱不含 API 額度，這是兩套獨立計費。用預設的 Haiku 5.5：單句判斷不到 0.01 元台幣、一份檢討報告約 0.03 元，儲值 5 美金可以用非常久；Sonnet 5.5 大約貴 20 倍。</span>`
 };
 function renderProvider(){
   const pv=curProv();
@@ -3812,6 +4258,75 @@ function renderGoalSettings(){
   });
   $('#goalSum').textContent='一天總共 '+goalTotal()+' 題。';
 }
+
+/* ---------- 練習日曆：一欄一週（週一到週日），顏色深淺＝當天做了每日目標的幾成 ---------- */
+const WK='日一二三四五六';
+function heatStats(){
+  const days=Object.keys(S.log||{}).filter(d=>S.log[d]>0).sort();
+  let best=0, run=0, prev=null;
+  days.forEach(d=>{
+    run = (prev && Math.round((new Date(d)-new Date(prev))/864e5)===1) ? run+1 : 1;
+    best=Math.max(best,run); prev=d;
+  });
+  const ym=today().slice(0,7);
+  return {total:days.length, best, month:days.filter(d=>d.startsWith(ym)).length};
+}
+function heatHtml(weeks=17){
+  const gt=goalTotal(), full=gt||Math.max(1,...Object.values(S.log||{}));
+  const lvl=v=>!v?0: v>=full?4: v>=full*0.66?3: v>=full*0.33?2: 1;
+  const COL=['rgba(255,255,255,.05)','rgba(74,222,128,.25)','rgba(74,222,128,.48)','rgba(74,222,128,.72)','rgb(74,222,128)'];
+  const now=new Date(), dow=(now.getDay()+6)%7;          // 週一＝0
+  const start=new Date(now.getFullYear(),now.getMonth(),now.getDate()-dow-(weeks-1)*7);
+  const td=today(); let cells='', months='';
+  for(let w=0;w<weeks;w++){
+    const wk0=new Date(start.getFullYear(),start.getMonth(),start.getDate()+w*7);
+    let lab='';
+    for(let d=0;d<7;d++){
+      const x=new Date(wk0.getFullYear(),wk0.getMonth(),wk0.getDate()+d), k=x.toLocaleDateString('sv');
+      if(x.getDate()===1 || (w===0&&d===0)) lab=(x.getMonth()+1)+'月';
+      if(k>td){ cells+='<i></i>'; continue; }
+      const v=S.log[k]||0;
+      cells+=`<i data-d="${k}" style="background:${COL[lvl(v)]};${k===td?'outline:1.5px solid var(--tx2);outline-offset:-1.5px':''}"></i>`;
+    }
+    months+=`<span>${lab}</span>`;
+  }
+  const st=heatStats();
+  return `<div class="heat-wrap">
+      <div class="heat-days"><span></span><span>一</span><span></span><span>三</span><span></span><span>五</span><span></span></div>
+      <div style="flex:1;min-width:0">
+        <div class="heat-months" style="grid-template-columns:repeat(${weeks},1fr)">${months}</div>
+        <div class="heat-grid" style="grid-template-columns:repeat(${weeks},1fr)">${cells}</div>
+      </div>
+    </div>
+    <div class="row" style="justify-content:space-between;margin-top:8px">
+      <span class="tiny heat-info">點格子看那天練了多少</span>
+      <span class="tiny" style="display:flex;align-items:center;gap:3px">少${COL.map(c=>`<i style="width:10px;height:10px;border-radius:2px;background:${c}"></i>`).join('')}多</span>
+    </div>
+    <div class="stats" style="grid-template-columns:repeat(3,1fr);margin-top:12px">
+      <div><b>${st.month}</b><span>這個月練了幾天</span></div>
+      <div><b>${st.best}</b><span>最長連續天數</span></div>
+      <div><b>${st.total}</b><span>總共練了幾天</span></div>
+    </div>`;
+}
+function wireHeat(box){
+  box.onclick=e=>{
+    const c=e.target.closest('[data-d]'); if(!c) return;
+    const k=c.dataset.d, v=S.log[k]||0, m=(S.mlog||{})[k]||{}, gt=goalTotal();
+    const parts=MODES.filter(x=>m[x.k]).map(x=>x.n+' '+m[x.k]);
+    const dt=new Date(k+'T00:00');
+    box.querySelector('.heat-info').textContent=
+      `${dt.getMonth()+1}/${dt.getDate()}（${WK[dt.getDay()]}）`+
+      (v?`練了 ${v} 題${gt&&v>=gt?' ✅':''}${parts.length?'：'+parts.join('、'):''}`:'沒有練習');
+    box.querySelectorAll('.heat-grid i.sel').forEach(x=>x.classList.remove('sel'));
+    c.classList.add('sel');
+  };
+}
+$('#streakPill').onclick=()=>{
+  openSheet(`<h2 style="margin-top:0">🔥 連續 ${S.streak||0} 天</h2><div id="heatSheet">${heatHtml()}</div>
+    <button class="btn full" id="hsClose" style="margin-top:14px">關閉</button>`);
+  wireHeat($('#heatSheet'));
+  $('#hsClose').onclick=closeSheet;
+};
 
 $('#btnRemind').onclick=()=>{
   openSheet(`<h2 style="margin-top:0">每天定時提醒你來練</h2>
