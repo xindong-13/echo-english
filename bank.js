@@ -48,6 +48,8 @@ window.BANK = [
 {id:"d030",en:"Could you show me on the map?",zh:"可以在地圖上指給我看嗎？",cat:"daily",sc:"問路",lv:1},
 {id:"d031",en:"It's about a ten-minute walk from here.",zh:"從這裡走過去大約十分鐘。",cat:"daily",sc:"問路",lv:2,note:"ten-minute 當形容詞時不加 s"},
 {id:"d032",en:"Go straight and turn left at the second light.",zh:"直走，在第二個紅綠燈左轉。",cat:"daily",sc:"問路",lv:2},
+{id:"d624",en:"Is there a shortcut through the park?",zh:"有穿過公園的捷徑嗎？",cat:"daily",sc:"問路",lv:1,note:"shortcut = 捷徑",bl:["shortcut"]},
+{id:"d625",en:"You can't miss it. It's right across from the bank.",zh:"你不會錯過的，就在銀行正對面。",cat:"daily",sc:"問路",lv:2,note:"across from = 在…對面；You can't miss it = 很好找",bl:["across"]},
 
 {id:"d033",en:"Hi, this is Jerry. Is Mark available?",zh:"嗨，我是 Jerry，Mark 在嗎？",cat:"daily",sc:"電話",lv:1,note:"電話上說「我是」用 this is"},
 {id:"d034",en:"Could you speak up a little? The line is breaking up.",zh:"可以講大聲一點嗎？訊號斷斷續續的。",cat:"daily",sc:"電話",lv:3,note:"speak up = 說大聲點；break up = 收訊不良"},
@@ -90,6 +92,9 @@ window.BANK = [
 {id:"d065",en:"I'm running a bit late, but I'm on my way.",zh:"我有點遲到，但我在路上了。",cat:"daily",sc:"生活瑣事",lv:2,note:"on my way = 在路上"},
 {id:"d066",en:"I forgot to charge my phone last night.",zh:"我昨晚忘記幫手機充電。",cat:"daily",sc:"生活瑣事",lv:1,note:"forget to + 原形 = 忘記要做"},
 {id:"d067",en:"Do you mind giving me a hand with this?",zh:"你介意幫我一下嗎？",cat:"daily",sc:"生活瑣事",lv:2,note:"give someone a hand = 幫忙"},
+{id:"d619",en:"I left my umbrella on the bus again.",zh:"我又把傘忘在公車上了。",cat:"daily",sc:"生活瑣事",lv:1,bl:["umbrella"]},
+{id:"d620",en:"The printer's out of ink, so I'll print it later.",zh:"印表機沒墨水了，我晚點再印。",cat:"daily",sc:"生活瑣事",lv:2,note:"be out of = 用完了",bl:["ink"]},
+{id:"d621",en:"I need to pick up my dry cleaning before six.",zh:"我六點前要去拿送洗的衣服。",cat:"daily",sc:"生活瑣事",lv:2,note:"dry cleaning = 乾洗（的衣物）",bl:["cleaning"]},
 
 /* ===== 句型強化 ===== */
 {id:"d068",en:"I was wondering if you could help me with something.",zh:"不知道你能不能幫我一個忙。",cat:"daily",sc:"句型",lv:3,note:"I was wondering if… 最委婉的請求開場"},
@@ -233,6 +238,7 @@ window.BANK = [
 {id:"d130",en:"I'll pick the kids up after work.",zh:"我下班後去接小孩。",cat:"daily",sc:"居家",lv:2,note:"pick up = 接（人）"},
 {id:"d131",en:"We're running low on milk.",zh:"牛奶快沒了。",cat:"daily",sc:"居家",lv:2,note:"run low on = 快用完"},
 {id:"d132",en:"Could you turn the volume down a bit?",zh:"可以把音量調小一點嗎？",cat:"daily",sc:"居家",lv:1},
+{id:"d628",en:"The kitchen light keeps flickering.",zh:"廚房的燈一直閃。",cat:"daily",sc:"居家",lv:1,note:"flicker =（燈光）閃爍",bl:["flickering"]},
 
 {id:"d133",en:"I try to work out three times a week.",zh:"我盡量一週運動三次。",cat:"daily",sc:"運動健康",lv:2},
 {id:"d134",en:"I pulled a muscle in my back.",zh:"我背部拉傷了。",cat:"daily",sc:"運動健康",lv:2,note:"pull a muscle = 拉傷肌肉"},
@@ -249,6 +255,8 @@ window.BANK = [
 {id:"d144",en:"It's not worth the money, honestly.",zh:"老實說那不值那個錢。",cat:"daily",sc:"金錢",lv:2},
 {id:"d145",en:"They charge extra for delivery.",zh:"他們外送要另外收費。",cat:"daily",sc:"金錢",lv:2,note:"charge extra = 額外收費"},
 {id:"d146",en:"I finally paid off my loan.",zh:"我終於把貸款還清了。",cat:"daily",sc:"金錢",lv:2,note:"pay off = 還清"},
+{id:"d626",en:"Could you spot me twenty bucks until Friday?",zh:"你可以先借我二十塊，週五還你嗎？",cat:"daily",sc:"金錢",lv:3,note:"spot someone = 先幫某人出錢；bucks = 元（口語）",bl:["spot"]},
+{id:"d627",en:"I always check my balance before I go shopping.",zh:"我去買東西前都會先查一下帳戶餘額。",cat:"daily",sc:"金錢",lv:2,note:"balance = 餘額",bl:["balance"]},
 
 {id:"d147",en:"I'm trying to improve my English speaking.",zh:"我在努力加強我的英文口說。",cat:"daily",sc:"學習",lv:1},
 {id:"d148",en:"Could you correct me if I say something wrong?",zh:"我說錯的話可以糾正我嗎？",cat:"daily",sc:"學習",lv:2},
@@ -256,6 +264,8 @@ window.BANK = [
 {id:"d150",en:"What's the difference between these two words?",zh:"這兩個字差在哪裡？",cat:"daily",sc:"學習",lv:2},
 {id:"d151",en:"I keep making the same mistake.",zh:"我一直犯同樣的錯。",cat:"daily",sc:"學習",lv:1},
 {id:"d152",en:"I understand it, but I can't say it fluently yet.",zh:"我聽得懂，但還說不流利。",cat:"daily",sc:"學習",lv:3},
+{id:"d622",en:"Could you give me an example sentence?",zh:"可以給我一個例句嗎？",cat:"daily",sc:"學習",lv:1,bl:["example"]},
+{id:"d623",en:"I learn better when I say things out loud.",zh:"我把東西念出聲來會學得比較好。",cat:"daily",sc:"學習",lv:2,note:"out loud = 出聲地",bl:["loud"]},
 
 {id:"d153",en:"I'm sorry, I completely forgot about it.",zh:"抱歉，我完全忘記這件事了。",cat:"daily",sc:"抱怨道歉",lv:1},
 {id:"d154",en:"That's not what I meant.",zh:"我不是那個意思。",cat:"daily",sc:"抱怨道歉",lv:1},
@@ -282,6 +292,8 @@ window.BANK = [
 {id:"t072",en:"How do you spell that?",zh:"那個怎麼拼？",cat:"travel",sc:"語言不通",lv:1},
 {id:"t073",en:"Is there someone who speaks English here?",zh:"這裡有人會說英文嗎？",cat:"travel",sc:"語言不通",lv:2,note:"關係代名詞 who 修飾 someone"},
 {id:"t074",en:"Let me look it up on my phone.",zh:"讓我用手機查一下。",cat:"travel",sc:"語言不通",lv:2,note:"look up = 查詢；代名詞要放中間"},
+{id:"t412",en:"Could you point to it on the menu?",zh:"可以在菜單上指給我看嗎？",cat:"travel",sc:"語言不通",lv:1,note:"point to = 指著",bl:["point"]},
+{id:"t413",en:"Sorry, what does this sign say?",zh:"不好意思，這個標示寫的是什麼？",cat:"travel",sc:"語言不通",lv:1,note:"sign say ~ = 標示上寫著~",bl:["sign"]},
 
 {id:"t075",en:"Where can I exchange money around here?",zh:"這附近哪裡可以換錢？",cat:"travel",sc:"換匯付款",lv:2},
 {id:"t076",en:"What's the exchange rate today?",zh:"今天匯率是多少？",cat:"travel",sc:"換匯付款",lv:2},
@@ -296,15 +308,17 @@ window.BANK = [
 {id:"t084",en:"How do we get to the apartment from the airport?",zh:"從機場怎麼到公寓？",cat:"travel",sc:"民宿",lv:2},
 {id:"t085",en:"The heater doesn't seem to be working.",zh:"暖氣好像壞了。",cat:"travel",sc:"民宿",lv:3,note:"seem to be = 似乎是（婉轉說法）"},
 {id:"t086",en:"Thanks, everything was perfect.",zh:"謝謝，一切都很棒。",cat:"travel",sc:"民宿",lv:1},
+{id:"t414",en:"Is there anywhere nearby to buy groceries?",zh:"附近有可以買菜的地方嗎？",cat:"travel",sc:"民宿",lv:2,note:"groceries = 食品雜貨",bl:["groceries"]},
+{id:"t415",en:"Do we need to strip the beds before we leave?",zh:"我們離開前要把床單拆下來嗎？",cat:"travel",sc:"民宿",lv:3,note:"strip the bed = 拆下床單",bl:["strip"]},
 
 {id:"t087",en:"What's this dish made of?",zh:"這道菜是什麼做的？",cat:"travel",sc:"當地體驗",lv:2,note:"be made of = 由…製成"},
 {id:"t088",en:"Is this spicy?",zh:"這個會辣嗎？",cat:"travel",sc:"當地體驗",lv:1},
 {id:"t089",en:"I'd like to try something local.",zh:"我想試試當地的東西。",cat:"travel",sc:"當地體驗",lv:2},
-{id:"t090",en:"Could you write down the name for me?",zh:"可以把名字寫下來給我嗎？",cat:"travel",sc:"當地體驗",lv:1},
 {id:"t091",en:"Is it customary to tip here?",zh:"這裡習慣給小費嗎？",cat:"travel",sc:"當地體驗",lv:3,note:"customary = 習俗上的、慣例的"},
 {id:"t092",en:"How much should I tip?",zh:"小費應該給多少？",cat:"travel",sc:"當地體驗",lv:1},
 {id:"t093",en:"We'd like to join the morning tour.",zh:"我們想參加早上的導覽。",cat:"travel",sc:"當地體驗",lv:2},
 {id:"t094",en:"Do you have a menu in English?",zh:"有英文菜單嗎？",cat:"travel",sc:"當地體驗",lv:1},
+{id:"t395",en:"Where do the locals like to eat?",zh:"當地人喜歡去哪裡吃？",cat:"travel",sc:"當地體驗",lv:1,note:"locals = 當地人",bl:["locals"]},
 
 {id:"t095",en:"How long is the hiking trail?",zh:"這條步道多長？",cat:"travel",sc:"戶外",lv:2},
 {id:"t096",en:"Is it safe to swim here?",zh:"這裡游泳安全嗎？",cat:"travel",sc:"戶外",lv:1},
@@ -312,6 +326,7 @@ window.BANK = [
 {id:"t098",en:"What should I bring for the hike?",zh:"健行要帶什麼？",cat:"travel",sc:"戶外",lv:1},
 {id:"t099",en:"Is there cell service up there?",zh:"上面有手機訊號嗎？",cat:"travel",sc:"戶外",lv:2,note:"cell service = 手機收訊"},
 {id:"t100",en:"We should head back before it gets dark.",zh:"我們應該在天黑前回去。",cat:"travel",sc:"戶外",lv:2,note:"head back = 往回走"},
+{id:"t416",en:"Are there bears in this area?",zh:"這一帶有熊嗎？",cat:"travel",sc:"戶外",lv:1,bl:["bears"]},
 
 {id:"t101",en:"Do you ship internationally?",zh:"你們有寄國外嗎？",cat:"travel",sc:"寄送",lv:2},
 {id:"t102",en:"How long will shipping take?",zh:"運送要多久？",cat:"travel",sc:"寄送",lv:1},
@@ -393,6 +408,10 @@ window.BANK = [
 {id:"v065",en:"The difference is barely noticeable.",zh:"差別幾乎看不出來。",cat:"vocab",sc:"形容事物",lv:3,bl:["barely","noticeable"],note:"barely＝幾乎不（本身帶否定）"},
 {id:"v066",en:"We managed to resolve it eventually.",zh:"我們最後設法解決了。",cat:"vocab",sc:"工作",lv:3,bl:["resolve","eventually"],note:"manage to＝設法做到；eventually＝最終"},
 {id:"v067",en:"That's an unfortunate misunderstanding.",zh:"那是個不幸的誤會。",cat:"vocab",sc:"抱怨道歉",lv:3,bl:["unfortunate","misunderstanding"],note:"unfortunate＝令人遺憾的"},
+{id:"v255",en:"I owe you an apology for yesterday.",zh:"昨天的事，我欠你一個道歉。",cat:"vocab",sc:"抱怨道歉",lv:2,note:"owe = 欠；apology = 道歉",bl:["owe","apology"]},
+{id:"v256",en:"The service was disappointingly slow.",zh:"服務慢得令人失望。",cat:"vocab",sc:"抱怨道歉",lv:3,note:"disappointingly = 令人失望地",bl:["disappointingly"]},
+{id:"v257",en:"Please accept our apologies for the inconvenience.",zh:"造成您的不便，敬請見諒。",cat:"vocab",sc:"抱怨道歉",lv:3,note:"inconvenience = 不便",bl:["inconvenience"]},
+{id:"v258",en:"I didn't mean to offend anyone.",zh:"我沒有要冒犯任何人的意思。",cat:"vocab",sc:"抱怨道歉",lv:2,note:"offend = 冒犯",bl:["offend"]},
 {id:"v068",en:"The instructions were poorly translated.",zh:"說明翻譯得很差。",cat:"vocab",sc:"形容事物",lv:3,bl:["poorly","translated"],note:"poorly + 過去分詞＝做得很差"},
 {id:"v069",en:"It's inconvenient, but not impossible.",zh:"這不方便，但不是不可能。",cat:"vocab",sc:"表達意見",lv:3,bl:["inconvenient"],note:"in- 前綴表否定"},
 {id:"v070",en:"They handled the situation appropriately.",zh:"他們妥善地處理了那個狀況。",cat:"vocab",sc:"工作",lv:3,bl:["appropriately"],note:"appropriate＝適當的"},
@@ -403,7 +422,9 @@ window.BANK = [
 {id:"v075",en:"We need to clarify a few points.",zh:"我們需要釐清幾個點。",cat:"vocab",sc:"工作",lv:3,bl:["clarify"],note:"clarify＝澄清、釐清"},
 {id:"v076",en:"Their staff were exceptionally helpful.",zh:"他們的員工幫忙得無可挑剔。",cat:"vocab",sc:"形容人",lv:3,bl:["exceptionally"],note:"exceptionally＝格外地、非常地"},
 {id:"v077",en:"The instructions were deliberately vague.",zh:"說明是故意寫得模糊。",cat:"vocab",sc:"形容事物",lv:3,bl:["deliberately"],note:"deliberately＝刻意地"},
+{id:"v259",en:"The plot was surprisingly predictable.",zh:"劇情出乎意料地好猜。",cat:"vocab",sc:"形容事物",lv:2,note:"predictable = 可預測的、老套的",bl:["predictable"]},
 {id:"v078",en:"She's capable of handling it alone.",zh:"她有能力自己處理。",cat:"vocab",sc:"形容人",lv:3,bl:["capable"],note:"be capable of + Ving＝有能力做"},
+{id:"v260",en:"She's incredibly resourceful. She always finds a way.",zh:"她很會想辦法，總能找到出路。",cat:"vocab",sc:"形容人",lv:3,note:"resourceful = 足智多謀、很會想辦法",bl:["resourceful"]},
 {id:"v079",en:"That's absolutely worth considering.",zh:"那絕對值得考慮。",cat:"vocab",sc:"表達意見",lv:3,fix:1,bl:["absolutely","considering"],alt:["That's definitely worth considering.","That's totally worth considering.","That's certainly worth considering."],note:"worth + Ving；「絕對」用 absolutely / definitely 都可以"},
 {id:"v080",en:"I'd rather not commit to anything yet.",zh:"我還不想先答應任何事。",cat:"vocab",sc:"表達意見",lv:3,bl:["commit"],note:"commit to＝承諾、投入"},
 
@@ -445,7 +466,6 @@ window.BANK = [
 
 /* ============ 日常會話 · 稱讚鼓勵 ============ */
 {id:"d191",en:"You did an amazing job on that presentation.",zh:"你那場簡報做得超棒。",cat:"daily",sc:"稱讚鼓勵",lv:1},
-{id:"d192",en:"I'm really proud of how far you've come.",zh:"我真的很為你走到今天感到驕傲。",cat:"daily",sc:"稱讚鼓勵",lv:2},
 {id:"d193",en:"That color looks great on you.",zh:"這個顏色你穿起來很好看。",cat:"daily",sc:"稱讚鼓勵",lv:1},
 {id:"d194",en:"You've really improved a lot.",zh:"你真的進步很多。",cat:"daily",sc:"稱讚鼓勵",lv:1},
 {id:"d195",en:"Keep up the good work.",zh:"繼續保持這樣的表現。",cat:"daily",sc:"稱讚鼓勵",lv:1},
@@ -454,6 +474,7 @@ window.BANK = [
 {id:"d198",en:"Don't be so hard on yourself.",zh:"別對自己這麼苛刻。",cat:"daily",sc:"稱讚鼓勵",lv:2,note:"be hard on oneself = 對自己太嚴苛"},
 {id:"d199",en:"You've got this.",zh:"你一定辦得到的。",cat:"daily",sc:"稱讚鼓勵",lv:1},
 {id:"d200",en:"I really admire your patience.",zh:"我很佩服你的耐心。",cat:"daily",sc:"稱讚鼓勵",lv:2},
+{id:"d592",en:"Your hard work is really starting to pay off.",zh:"你的努力真的開始有成果了。",cat:"daily",sc:"稱讚鼓勵",lv:2,note:"pay off = 有回報、見效",bl:["pay","off"]},
 
 /* ============ 日常會話 · 借東西 ============ */
 {id:"d201",en:"Could I borrow your charger for a sec?",zh:"可以跟你借一下充電器嗎？",cat:"daily",sc:"借東西",lv:1},
@@ -469,15 +490,15 @@ window.BANK = [
 
 /* ============ 日常會話 · 派對聚會 ============ */
 {id:"d211",en:"We're throwing a small get-together this Saturday.",zh:"我們這週六要辦一個小聚會。",cat:"daily",sc:"派對聚會",lv:2,note:"get-together = 聚會"},
-{id:"d212",en:"Feel free to bring a plus one.",zh:"歡迎帶一位朋友一起來。",cat:"daily",sc:"派對聚會",lv:2,note:"plus one = 邀請函上額外可帶的一位同伴"},
 {id:"d213",en:"What should I bring to the party?",zh:"我應該帶什麼東西去派對？",cat:"daily",sc:"派對聚會",lv:1},
 {id:"d214",en:"The party doesn't really get started until later.",zh:"派對通常晚一點才會熱鬧起來。",cat:"daily",sc:"派對聚會",lv:2},
 {id:"d215",en:"Let's raise a toast to the new year.",zh:"我們來為新的一年舉杯吧。",cat:"daily",sc:"派對聚會",lv:2,note:"raise a toast = 舉杯敬酒"},
-{id:"d216",en:"I had such a great time last night.",zh:"我昨晚玩得很開心。",cat:"daily",sc:"派對聚會",lv:1},
 {id:"d217",en:"Sorry I couldn't make it to your party.",zh:"抱歉我沒辦法參加你的派對。",cat:"daily",sc:"派對聚會",lv:1},
 {id:"d218",en:"The music was way too loud for us to talk.",zh:"音樂太大聲了，我們根本沒辦法講話。",cat:"daily",sc:"派對聚會",lv:1,bl:["loud","talk"],alt:["The music was way too loud to talk over.","The music was so loud we couldn't talk."],note:"too + 形容詞 + for 人 + to V；講話的是「我們」不是音樂，所以要加 for us"},
 {id:"d219",en:"Let's keep the party going a bit longer.",zh:"我們再讓派對繼續熱鬧一下吧。",cat:"daily",sc:"派對聚會",lv:1},
 {id:"d220",en:"It was nice catching up with everyone.",zh:"很高興能跟大家聊聊近況。",cat:"daily",sc:"派對聚會",lv:2,note:"catch up = 敘舊、聊近況"},
+{id:"d597",en:"Is it a potluck, or should I just bring drinks?",zh:"是每人帶一道菜的聚餐，還是我帶飲料就好？",cat:"daily",sc:"派對聚會",lv:2,note:"potluck = 每人帶一道菜的聚餐",bl:["potluck"]},
+{id:"d598",en:"I didn't recognize half the people there.",zh:"那裡一半的人我都不認識。",cat:"daily",sc:"派對聚會",lv:2,note:"recognize = 認出",bl:["recognize"]},
 
 /* ============ 日常會話 · 網路社群 ============ */
 {id:"d221",en:"I saw your post pop up on my feed.",zh:"我在動態上看到你發的文。",cat:"daily",sc:"網路社群",lv:2,note:"feed = 社群平台的動態消息"},
@@ -485,11 +506,11 @@ window.BANK = [
 {id:"d223",en:"I need to log off social media for a while.",zh:"我需要暫時遠離社群媒體一陣子。",cat:"daily",sc:"網路社群",lv:2},
 {id:"d224",en:"He's always doom-scrolling on his phone.",zh:"他總是在滑手機看一堆負面新聞。",cat:"daily",sc:"網路社群",lv:3,note:"doom-scrolling = 不停滑手機看令人沮喪的消息"},
 {id:"d225",en:"Can you send me the link to that article?",zh:"可以傳那篇文章的連結給我嗎？",cat:"daily",sc:"網路社群",lv:1},
-{id:"d226",en:"My Wi-Fi keeps dropping out.",zh:"我的 Wi-Fi 一直斷線。",cat:"daily",sc:"網路社群",lv:1},
 {id:"d227",en:"I accidentally liked an old photo of his.",zh:"我不小心按讚了他很久以前的照片。",cat:"daily",sc:"網路社群",lv:2},
 {id:"d228",en:"Let's just video call instead of texting back and forth.",zh:"我們乾脆視訊通話，別再互傳訊息了。",cat:"daily",sc:"網路社群",lv:2},
 {id:"d229",en:"That comment section got really heated.",zh:"那則貼文的留言區吵得很兇。",cat:"daily",sc:"網路社群",lv:3,note:"heated = 激烈、火爆的"},
 {id:"d230",en:"I'll DM you the details later.",zh:"我等一下私訊你詳細資訊。",cat:"daily",sc:"網路社群",lv:2,note:"DM = 私訊（direct message）"},
+{id:"d591",en:"I muted the group chat because it never stops buzzing.",zh:"我把群組關靜音了，因為它一直響個不停。",cat:"daily",sc:"網路社群",lv:2,note:"mute = 關靜音；buzz = （手機）震動作響",bl:["muted","buzzing"]},
 
 /* ============ 日常會話 · 拒絕婉拒 ============ */
 {id:"d231",en:"That sounds fun, but I'll have to pass this time.",zh:"聽起來很好玩，但這次我只好先不參加了。",cat:"daily",sc:"拒絕婉拒",lv:2,note:"pass = 婉拒、跳過"},
@@ -516,8 +537,6 @@ window.BANK = [
 {id:"d250",en:"I'll shoot you a text to remind you later.",zh:"我等一下傳訊息提醒你。",cat:"daily",sc:"提醒叮嚀",lv:2,note:"shoot someone a text = 傳個訊息給某人"},
 
 /* ============ 旅遊英文 · 租車自駕 ============ */
-{id:"t111",en:"I'd like to rent a car for five days.",zh:"我想租一台車，租五天。",cat:"travel",sc:"租車自駕",lv:1},
-{id:"t112",en:"Does this come with insurance included?",zh:"這個有含保險嗎？",cat:"travel",sc:"租車自駕",lv:2},
 {id:"t113",en:"Is there an extra fee for a second driver?",zh:"多一位駕駛要額外收費嗎？",cat:"travel",sc:"租車自駕",lv:2},
 {id:"t114",en:"Where do I return the car when I'm done?",zh:"用完之後要在哪裡還車？",cat:"travel",sc:"租車自駕",lv:1},
 {id:"t115",en:"The GPS isn't working properly.",zh:"導航系統好像有問題。",cat:"travel",sc:"租車自駕",lv:1},
@@ -526,11 +545,12 @@ window.BANK = [
 {id:"t118",en:"We need to fill up the tank before returning it.",zh:"還車前我們要先把油加滿。",cat:"travel",sc:"租車自駕",lv:2,note:"fill up the tank = 加滿油"},
 {id:"t119",en:"Which lane should I be in for the highway?",zh:"上高速公路我該走哪一線道？",cat:"travel",sc:"租車自駕",lv:2},
 {id:"t120",en:"I got a flat tire on the way here.",zh:"我來的路上爆胎了。",cat:"travel",sc:"租車自駕",lv:2,note:"flat tire = 爆胎、沒氣的輪胎"},
+{id:"t392",en:"Can I pick up the car at the airport and drop it off downtown?",zh:"我可以在機場取車、在市區還車嗎？",cat:"travel",sc:"租車自駕",lv:2,note:"pick up / drop off = 取車／還車",bl:["pick","drop"]},
+{id:"t393",en:"Are there any toll roads on this route?",zh:"這條路線上有收費道路嗎？",cat:"travel",sc:"租車自駕",lv:2,note:"toll road = 收費道路",bl:["toll"]},
 
 /* ============ 旅遊英文 · 導覽解說 ============ */
 {id:"t121",en:"What time does the tour meet up?",zh:"導覽幾點集合？",cat:"travel",sc:"導覽解說",lv:1},
 {id:"t122",en:"Is there an English-speaking guide available?",zh:"有會說英文的導遊嗎？",cat:"travel",sc:"導覽解說",lv:1},
-{id:"t123",en:"How long does the whole tour take?",zh:"整趟導覽大概要多久？",cat:"travel",sc:"導覽解說",lv:1},
 {id:"t124",en:"Can we take a break halfway through?",zh:"中途可以休息一下嗎？",cat:"travel",sc:"導覽解說",lv:1},
 {id:"t125",en:"Is this tour wheelchair accessible?",zh:"這個導覽輪椅可以參加嗎？",cat:"travel",sc:"導覽解說",lv:2,note:"wheelchair accessible = 無障礙、輪椅可通行"},
 {id:"t126",en:"Are entrance fees included in the tour price?",zh:"門票費用有包含在導覽費用裡嗎？",cat:"travel",sc:"導覽解說",lv:2},
@@ -538,6 +558,7 @@ window.BANK = [
 {id:"t128",en:"Are we allowed to use flash in here?",zh:"這裡可以用閃光燈嗎？",cat:"travel",sc:"導覽解說",lv:1},
 {id:"t129",en:"We got separated from the group.",zh:"我們跟團體走散了。",cat:"travel",sc:"導覽解說",lv:2,note:"get separated = 走散"},
 {id:"t130",en:"Where should we meet if we get lost?",zh:"如果走丟了要在哪裡集合？",cat:"travel",sc:"導覽解說",lv:2},
+{id:"t411",en:"How old is this temple?",zh:"這座廟有多久的歷史了？",cat:"travel",sc:"導覽解說",lv:1,bl:["temple"]},
 
 /* ============ 旅遊英文 · 網路訂房 ============ */
 {id:"t131",en:"I booked this place through an app.",zh:"我是透過一個 App 訂這個地方的。",cat:"travel",sc:"網路訂房",lv:1},
@@ -552,7 +573,6 @@ window.BANK = [
 {id:"t140",en:"I left a review after checking out.",zh:"退房之後我留了一則評價。",cat:"travel",sc:"網路訂房",lv:1},
 
 /* ============ 旅遊英文 · 拍照攝影 ============ */
-{id:"t141",en:"Would you mind taking a photo of us?",zh:"你介意幫我們拍張照嗎？",cat:"travel",sc:"拍照攝影",lv:1},
 {id:"t142",en:"Could you take a few more, just in case?",zh:"可以多拍幾張以防萬一嗎？",cat:"travel",sc:"拍照攝影",lv:1},
 {id:"t143",en:"Is this the best spot for a photo?",zh:"這裡是拍照最好的角度嗎？",cat:"travel",sc:"拍照攝影",lv:1},
 {id:"t144",en:"Can you get the whole building in the shot?",zh:"可以把整棟建築都拍進去嗎？",cat:"travel",sc:"拍照攝影",lv:2},
@@ -562,6 +582,7 @@ window.BANK = [
 {id:"t148",en:"There's a great sunset spot just up ahead.",zh:"再往前一點有個看夕陽的絕佳地點。",cat:"travel",sc:"拍照攝影",lv:2},
 {id:"t149",en:"Watch out, you're blocking the shot.",zh:"小心，你擋到鏡頭了。",cat:"travel",sc:"拍照攝影",lv:2},
 {id:"t150",en:"Can I get a copy of that photo you took?",zh:"可以給我一份你拍的那張照片嗎？",cat:"travel",sc:"拍照攝影",lv:1},
+{id:"t405",en:"Could you make sure the mountain is in the background?",zh:"可以幫我把後面的山也拍進去嗎？",cat:"travel",sc:"拍照攝影",lv:2,note:"background = 背景",bl:["background"]},
 
 /* ============ 旅遊英文 · 排隊等候 ============ */
 {id:"t151",en:"Is this the end of the line?",zh:"這裡是隊伍的最後面嗎？",cat:"travel",sc:"排隊等候",lv:1},
@@ -600,28 +621,28 @@ window.BANK = [
 {id:"v090",en:"Repetition really helps things stick.",zh:"重複練習真的能幫助記憶。",cat:"vocab",sc:"學習",lv:3,note:"stick = （知識）留在腦中、記住"},
 
 /* ============ 單字強化 · 健康 ============ */
-{id:"v091",en:"I've been feeling a bit under the weather.",zh:"我最近覺得有點不太舒服。",cat:"vocab",sc:"健康",lv:2,note:"under the weather = 身體不太舒服"},
 {id:"v092",en:"I need to cut back on caffeine.",zh:"我需要減少咖啡因的攝取。",cat:"vocab",sc:"健康",lv:2,note:"cut back on = 減少"},
 {id:"v093",en:"He's really disciplined about his diet.",zh:"他對自己的飲食非常自律。",cat:"vocab",sc:"健康",lv:3,note:"disciplined = 自律的"},
-{id:"v094",en:"I've been sleeping pretty poorly lately.",zh:"我最近睡得不太好。",cat:"vocab",sc:"健康",lv:1},
 {id:"v095",en:"She's finally recovering from her cold.",zh:"她感冒終於快好了。",cat:"vocab",sc:"健康",lv:1},
 {id:"v096",en:"I should really start exercising regularly.",zh:"我真的該開始規律運動了。",cat:"vocab",sc:"健康",lv:1},
 {id:"v097",en:"My back's been acting up again.",zh:"我的背又開始不舒服了。",cat:"vocab",sc:"健康",lv:2,note:"act up = （身體部位）又出毛病"},
 {id:"v098",en:"He pushed through the pain and finished the race.",zh:"他忍痛撐過去完成了比賽。",cat:"vocab",sc:"健康",lv:3,note:"push through = 忍耐、堅持撐過"},
 {id:"v099",en:"I'm trying to eat more balanced meals.",zh:"我在努力吃得更均衡一點。",cat:"vocab",sc:"健康",lv:2},
 {id:"v100",en:"Getting enough sleep makes a huge difference.",zh:"睡眠充足會帶來很大的差別。",cat:"vocab",sc:"健康",lv:1},
+{id:"v246",en:"Regular check-ups can catch problems early.",zh:"定期健檢能及早發現問題。",cat:"vocab",sc:"健康",lv:2,note:"check-up = 健康檢查",bl:["check-ups"]},
+{id:"v247",en:"Stretching helps prevent injuries.",zh:"伸展有助於預防受傷。",cat:"vocab",sc:"健康",lv:1,note:"prevent = 預防；injury = 受傷",bl:["prevent"]},
 
 /* ============ 單字強化 · 科技 ============ */
 {id:"v101",en:"My phone's been lagging a lot recently.",zh:"我的手機最近很常卡頓。",cat:"vocab",sc:"科技",lv:2,note:"lag = 延遲、卡頓"},
 {id:"v102",en:"I need to back up my files before it's too late.",zh:"我得趁還來得及先備份檔案。",cat:"vocab",sc:"科技",lv:2},
-{id:"v103",en:"This app keeps crashing on me.",zh:"這個 App 一直閃退。",cat:"vocab",sc:"科技",lv:2,note:"crash = （軟體）當機、閃退"},
 {id:"v104",en:"I finally figured out how to reset the router.",zh:"我終於搞懂怎麼重設路由器了。",cat:"vocab",sc:"科技",lv:2},
 {id:"v105",en:"He's pretty tech-savvy for his age.",zh:"以他的年紀來說算蠻懂科技的。",cat:"vocab",sc:"科技",lv:3,note:"tech-savvy = 精通科技產品"},
-{id:"v106",en:"I accidentally deleted an important file.",zh:"我不小心刪掉了一個重要檔案。",cat:"vocab",sc:"科技",lv:1},
 {id:"v107",en:"The update fixed most of the bugs.",zh:"這次更新修掉了大部分的問題。",cat:"vocab",sc:"科技",lv:2},
 {id:"v108",en:"My laptop battery drains really fast.",zh:"我的筆電電池消耗得很快。",cat:"vocab",sc:"科技",lv:2,note:"drain = （電池）消耗殆盡"},
 {id:"v109",en:"I can't get this printer to connect.",zh:"我這台印表機一直連不上。",cat:"vocab",sc:"科技",lv:1},
 {id:"v110",en:"Streaming is buffering nonstop tonight.",zh:"今晚串流影片一直在緩衝。",cat:"vocab",sc:"科技",lv:2,note:"buffer = （影片）緩衝、卡住"},
+{id:"v250",en:"You need to enter a verification code.",zh:"你需要輸入驗證碼。",cat:"vocab",sc:"科技",lv:2,note:"verification = 驗證",bl:["verification"]},
+{id:"v251",en:"My phone storage is almost full.",zh:"我的手機儲存空間快滿了。",cat:"vocab",sc:"科技",lv:1,note:"storage = 儲存空間",bl:["storage"]},
 
 /* ============ 日常會話 · 道別 ============ */
 {id:"d251",en:"I should get going, it's getting late.",zh:"我該走了，有點晚了。",cat:"daily",sc:"道別",lv:1},
@@ -636,16 +657,16 @@ window.BANK = [
 {id:"d260",en:"Safe travels, text me when you land.",zh:"一路平安，到了傳個訊息給我。",cat:"daily",sc:"道別",lv:2},
 
 /* ============ 日常會話 · 求助幫忙 ============ */
-{id:"d261",en:"Could you give me a hand with this?",zh:"可以幫我一下這個嗎？",cat:"daily",sc:"求助幫忙",lv:1},
 {id:"d262",en:"I'm a bit stuck, could you take a look?",zh:"我有點卡住了，你能看一下嗎？",cat:"daily",sc:"求助幫忙",lv:2},
 {id:"d263",en:"Would you mind helping me carry this upstairs?",zh:"你介意幫我把這個搬上樓嗎？",cat:"daily",sc:"求助幫忙",lv:2},
 {id:"d264",en:"I could really use some advice right now.",zh:"我現在真的需要一些建議。",cat:"daily",sc:"求助幫忙",lv:2},
-{id:"d265",en:"Is there someone who can walk me through this?",zh:"有沒有人可以帶我了解一下這個？",cat:"daily",sc:"求助幫忙",lv:2},
 {id:"d266",en:"I don't know who else to ask.",zh:"我不知道還能問誰。",cat:"daily",sc:"求助幫忙",lv:1},
 {id:"d267",en:"Could you cover for me for a few minutes?",zh:"可以幫我代班幾分鐘嗎？",cat:"daily",sc:"求助幫忙",lv:2,note:"cover for = 代替、幫忙代班"},
 {id:"d268",en:"I hate to ask, but could you help me out?",zh:"我實在不好意思開口，但可以幫幫我嗎？",cat:"daily",sc:"求助幫忙",lv:2},
 {id:"d269",en:"Let me know if you ever need a hand too.",zh:"如果你也需要幫忙就跟我說。",cat:"daily",sc:"求助幫忙",lv:1},
 {id:"d270",en:"Thanks for bailing me out back there.",zh:"謝謝你剛剛幫我解圍。",cat:"daily",sc:"求助幫忙",lv:3,note:"bail someone out = 幫人擺脫困境"},
+{id:"d601",en:"Could you hold the door for me?",zh:"可以幫我扶一下門嗎？",cat:"daily",sc:"求助幫忙",lv:1,note:"hold the door = 幫忙扶著門",bl:["hold"]},
+{id:"d602",en:"Do you know anyone who's good with computers?",zh:"你認識誰比較懂電腦嗎？",cat:"daily",sc:"求助幫忙",lv:2,note:"be good with = 擅長處理（某物）",bl:["computers"]},
 
 /* ============ 日常會話 · 環保永續 ============ */
 {id:"d271",en:"I'm trying to cut down on plastic.",zh:"我在盡量減少使用塑膠製品。",cat:"daily",sc:"環保永續",lv:2},
@@ -674,7 +695,6 @@ window.BANK = [
 /* ============ 日常會話 · 寵物 ============ */
 {id:"d291",en:"My dog won't stop barking at the door.",zh:"我的狗一直對著門叫個不停。",cat:"daily",sc:"寵物",lv:1},
 {id:"d292",en:"I need to take my cat to the vet.",zh:"我要帶我的貓去看獸醫。",cat:"daily",sc:"寵物",lv:1},
-{id:"d293",en:"He's such a picky eater for a dog.",zh:"牠當一隻狗來說吃得很挑。",cat:"daily",sc:"寵物",lv:2},
 {id:"d294",en:"My cat knocked everything off the table again.",zh:"我的貓又把桌上的東西全弄掉了。",cat:"daily",sc:"寵物",lv:1},
 {id:"d295",en:"We just adopted a puppy last week.",zh:"我們上週剛領養了一隻小狗。",cat:"daily",sc:"寵物",lv:1},
 {id:"d296",en:"She sheds so much fur everywhere.",zh:"牠掉毛掉得到處都是。",cat:"daily",sc:"寵物",lv:2,note:"shed = （動物）掉毛"},
@@ -682,6 +702,7 @@ window.BANK = [
 {id:"d298",en:"He's finally house-trained.",zh:"牠終於學會在家裡定點上廁所了。",cat:"daily",sc:"寵物",lv:3,note:"house-trained = （寵物）受過如廁訓練"},
 {id:"d299",en:"My cat's been acting kind of off lately.",zh:"我的貓最近怪怪的。",cat:"daily",sc:"寵物",lv:2},
 {id:"d300",en:"Could you feed my fish while I'm away?",zh:"我不在的時候可以幫我餵魚嗎？",cat:"daily",sc:"寵物",lv:1},
+{id:"d617",en:"Is it okay if I pet your dog?",zh:"我可以摸摸你的狗嗎？",cat:"daily",sc:"寵物",lv:1,note:"pet（動詞）= 撫摸（動物）",bl:["pet"]},
 
 /* ============ 日常會話 · 理財投資 ============ */
 {id:"d301",en:"I've started putting money into index funds.",zh:"我開始把錢投入指數型基金。",cat:"daily",sc:"理財投資",lv:3},
@@ -716,8 +737,8 @@ window.BANK = [
 {id:"d326",en:"That sounds really tough, I'm sorry.",zh:"聽起來真的很不容易，我很遺憾。",cat:"daily",sc:"安慰打氣",lv:2},
 {id:"d327",en:"Things will get better with time.",zh:"事情會隨著時間慢慢變好的。",cat:"daily",sc:"安慰打氣",lv:1},
 {id:"d328",en:"I'm here for you, whatever you need.",zh:"不管你需要什麼，我都在。",cat:"daily",sc:"安慰打氣",lv:1},
-{id:"d329",en:"Don't be too hard on yourself over this.",zh:"別因為這件事太苛責自己。",cat:"daily",sc:"安慰打氣",lv:2},
 {id:"d330",en:"You've handled worse than this before.",zh:"你以前也撐過比這更難的事。",cat:"daily",sc:"安慰打氣",lv:2},
+{id:"d605",en:"Whatever happens, I've got your back.",zh:"不管發生什麼事，我都挺你。",cat:"daily",sc:"安慰打氣",lv:2,note:"have someone's back = 挺某人、支持某人",bl:["back"]},
 
 /* ============ 日常會話 · 意見衝突 ============ */
 {id:"d331",en:"I see it a bit differently.",zh:"我看法有點不太一樣。",cat:"daily",sc:"意見衝突",lv:1},
@@ -727,21 +748,21 @@ window.BANK = [
 {id:"d335",en:"I don't think that's entirely accurate.",zh:"我不覺得那完全正確。",cat:"daily",sc:"意見衝突",lv:2},
 {id:"d336",en:"We just have different priorities, I guess.",zh:"我想我們只是重視的東西不一樣。",cat:"daily",sc:"意見衝突",lv:2},
 {id:"d337",en:"Can we table this discussion for later?",zh:"我們可以晚點再討論這個嗎？",cat:"daily",sc:"意見衝突",lv:3,note:"table a discussion = 暫緩討論"},
-{id:"d338",en:"I'm not fully convinced by that argument.",zh:"那個論點我沒有完全被說服。",cat:"daily",sc:"意見衝突",lv:3},
 {id:"d339",en:"Let's just agree on a middle ground.",zh:"我們就找個折衷方案吧。",cat:"daily",sc:"意見衝突",lv:2,note:"middle ground = 折衷方案"},
 {id:"d340",en:"I hear what you're saying, but I still feel differently.",zh:"我懂你的意思，但我還是有不同的感受。",cat:"daily",sc:"意見衝突",lv:2},
+{id:"d613",en:"Let's not make this personal.",zh:"我們就事論事，不要針對人。",cat:"daily",sc:"意見衝突",lv:2,note:"make it personal = 變成針對個人",bl:["personal"]},
 
 /* ============ 日常會話 · 時間管理 ============ */
 {id:"d341",en:"I'm terrible at managing my time.",zh:"我很不擅長管理時間。",cat:"daily",sc:"時間管理",lv:1},
 {id:"d342",en:"I keep putting this task off.",zh:"我一直把這個任務往後拖延。",cat:"daily",sc:"時間管理",lv:2},
-{id:"d343",en:"I need to prioritize what's actually urgent.",zh:"我需要優先處理真正緊急的事。",cat:"daily",sc:"時間管理",lv:2},
-{id:"d344",en:"I always underestimate how long things take.",zh:"我總是低估事情要花多久時間。",cat:"daily",sc:"時間管理",lv:2},
 {id:"d345",en:"Let's block out some time for this tomorrow.",zh:"我們明天先排一段時間來處理這個。",cat:"daily",sc:"時間管理",lv:2,note:"block out time = 預留時間"},
 {id:"d346",en:"I'm trying to cut down on distractions.",zh:"我在努力減少讓自己分心的事物。",cat:"daily",sc:"時間管理",lv:2},
 {id:"d347",en:"I work better under a bit of pressure.",zh:"我在一點壓力下反而工作效率更好。",cat:"daily",sc:"時間管理",lv:1},
 {id:"d348",en:"I should really stop multitasking so much.",zh:"我真的該少一心多用。",cat:"daily",sc:"時間管理",lv:2},
 {id:"d349",en:"I lost track of time completely.",zh:"我完全忘了時間過了多久。",cat:"daily",sc:"時間管理",lv:1},
 {id:"d350",en:"Let's set a deadline so we actually finish this.",zh:"我們訂個期限，這樣才會真的完成。",cat:"daily",sc:"時間管理",lv:1},
+{id:"d599",en:"I try to get the hardest task done first thing in the morning.",zh:"我會試著一早就先把最難的事做完。",cat:"daily",sc:"時間管理",lv:2,note:"first thing in the morning = 一早第一件事",bl:["hardest","morning"]},
+{id:"d600",en:"I double-booked myself by mistake.",zh:"我不小心把兩個行程排在同一個時間了。",cat:"daily",sc:"時間管理",lv:2,note:"double-book = 重複預約、撞期",bl:["double-booked"]},
 
 /* ============ 日常會話 · 網路購物退換貨 ============ */
 {id:"d351",en:"The package arrived, but the box was crushed.",zh:"包裹到了，但箱子被壓扁了。",cat:"daily",sc:"網路購物退換貨",lv:2,note:"crushed = 被壓扁的"},
@@ -784,12 +805,12 @@ window.BANK = [
 {id:"t192",en:"Is that your best price?",zh:"這是你能給的最低價嗎？",cat:"travel",sc:"市集殺價",lv:2},
 {id:"t193",en:"I'll take two if you give me a discount.",zh:"如果有折扣我就買兩個。",cat:"travel",sc:"市集殺價",lv:2},
 {id:"t194",en:"That's a bit too expensive for me.",zh:"這對我來說有點太貴了。",cat:"travel",sc:"市集殺價",lv:1},
-{id:"t195",en:"Do you take cash instead?",zh:"你們收現金嗎？",cat:"travel",sc:"市集殺價",lv:1},
 {id:"t196",en:"I saw the same thing cheaper down the street.",zh:"我在前面那條街看到一樣的東西比較便宜。",cat:"travel",sc:"市集殺價",lv:2},
 {id:"t197",en:"Could you throw in something extra?",zh:"可以多送我一點什麼嗎？",cat:"travel",sc:"市集殺價",lv:3,note:"throw in = 額外附贈"},
 {id:"t198",en:"Let's just settle on this price.",zh:"我們就用這個價錢成交吧。",cat:"travel",sc:"市集殺價",lv:2},
-{id:"t199",en:"I'm just browsing for now, thanks.",zh:"我先看看，謝謝。",cat:"travel",sc:"市集殺價",lv:1},
 {id:"t200",en:"Is the price negotiable?",zh:"這個價錢可以談嗎？",cat:"travel",sc:"市集殺價",lv:2,note:"negotiable = 可協商的"},
+{id:"t402",en:"Is this handmade?",zh:"這是手工做的嗎？",cat:"travel",sc:"市集殺價",lv:1,bl:["handmade"]},
+{id:"t403",en:"If I buy three, what's the total?",zh:"如果我買三個，總共多少錢？",cat:"travel",sc:"市集殺價",lv:1,note:"total = 總額",bl:["total"]},
 
 /* ============ 旅遊英文 · 天氣災害應變 ============ */
 {id:"t201",en:"Our flight got delayed because of the storm.",zh:"我們的班機因為暴風雨延誤了。",cat:"travel",sc:"天氣災害應變",lv:2},
@@ -809,11 +830,11 @@ window.BANK = [
 {id:"t213",en:"Could you make this without dairy?",zh:"這道菜可以不加乳製品嗎？",cat:"travel",sc:"異地用餐",lv:2},
 {id:"t214",en:"Do you have any vegetarian options?",zh:"你們有素食選項嗎？",cat:"travel",sc:"異地用餐",lv:1},
 {id:"t215",en:"Is this spicy? I can't handle spicy food.",zh:"這個辣嗎？我不太能吃辣。",cat:"travel",sc:"異地用餐",lv:1},
-{id:"t216",en:"Could I get this to go instead?",zh:"這個可以改成外帶嗎？",cat:"travel",sc:"異地用餐",lv:1},
 {id:"t217",en:"What do you recommend for someone who's never had this before?",zh:"第一次吃這個的話你推薦什麼？",cat:"travel",sc:"異地用餐",lv:2,fix:1,bl:["recommend","never"],alt:["What do you recommend for people who've never had this before?","What would you recommend for someone who's never had this before?","What do you recommend for someone who's never tried this before?"],note:"someone 搭 who's（who has）；換成 people 的話要跟著改成 who've（who have）"},
 {id:"t218",en:"Is tap water safe to drink here?",zh:"這裡的自來水可以喝嗎？",cat:"travel",sc:"異地用餐",lv:1},
 {id:"t219",en:"Could we get separate checks, please?",zh:"可以幫我們分開結帳嗎？",cat:"travel",sc:"異地用餐",lv:2},
 {id:"t220",en:"That was honestly one of the best meals I've had.",zh:"老實說這是我吃過最好吃的一餐之一。",cat:"travel",sc:"異地用餐",lv:2},
+{id:"t404",en:"Could we have a bit more time to decide?",zh:"我們可以再多想一下嗎？",cat:"travel",sc:"異地用餐",lv:1,bl:["decide"]},
 
 /* ============ 旅遊英文 · 背包客棧交流 ============ */
 {id:"t221",en:"Which bunk is mine?",zh:"我睡哪個床位？",cat:"travel",sc:"背包客棧交流",lv:1,note:"bunk = 上下鋪床位"},
@@ -850,6 +871,7 @@ window.BANK = [
 {id:"v118",en:"I don't want to rush into anything.",zh:"我不想倉促做任何決定。",cat:"vocab",sc:"決策",lv:2},
 {id:"v119",en:"We need to reach a decision by tonight.",zh:"我們今晚前得做出決定。",cat:"vocab",sc:"決策",lv:2},
 {id:"v120",en:"In hindsight, I probably made the wrong call.",zh:"現在回想起來，我可能做錯決定了。",cat:"vocab",sc:"決策",lv:3,note:"in hindsight = 事後回想起來"},
+{id:"v262",en:"I'm leaning toward the second option.",zh:"我比較傾向第二個選項。",cat:"vocab",sc:"決策",lv:2,note:"lean toward = 傾向（某個選擇）",bl:["leaning"]},
 
 /* ============ 單字強化 · 人際關係 ============ */
 {id:"v121",en:"We've drifted apart over the years.",zh:"這些年我們漸行漸遠了。",cat:"vocab",sc:"人際關係",lv:3,note:"drift apart = 漸漸疏遠"},
@@ -874,6 +896,7 @@ window.BANK = [
 {id:"v138",en:"We should conserve water whenever we can.",zh:"我們應該盡量節約用水。",cat:"vocab",sc:"環境",lv:2,note:"conserve = 節約、保護"},
 {id:"v139",en:"Wildlife habitats are shrinking fast.",zh:"野生動物棲息地正快速縮減。",cat:"vocab",sc:"環境",lv:3,note:"habitat = 棲息地"},
 {id:"v140",en:"Sustainability should be everyone's responsibility.",zh:"永續發展應該是每個人的責任。",cat:"vocab",sc:"環境",lv:3},
+{id:"v263",en:"Single-use plastics are being banned in many cities.",zh:"很多城市正在禁用一次性塑膠。",cat:"vocab",sc:"環境",lv:3,note:"single-use = 一次性的；ban = 禁止",bl:["single-use","banned"]},
 
 /* ============ 單字強化 · 財務 ============ */
 {id:"v141",en:"I need to keep better track of my expenses.",zh:"我需要更仔細追蹤我的開銷。",cat:"vocab",sc:"財務",lv:2},
@@ -885,7 +908,7 @@ window.BANK = [
 {id:"v147",en:"I'd rather invest than let my money sit idle.",zh:"我寧願投資也不要讓錢閒置。",cat:"vocab",sc:"財務",lv:3,note:"sit idle = 閒置不用"},
 {id:"v148",en:"We're on a pretty tight budget this month.",zh:"我們這個月預算抓得很緊。",cat:"vocab",sc:"財務",lv:2},
 {id:"v149",en:"That's way overpriced for what it is.",zh:"以它的品質來說這價格貴太多了。",cat:"vocab",sc:"財務",lv:2,note:"overpriced = 定價過高"},
-{id:"v150",en:"I finally paid off all my debt.",zh:"我終於把所有債務都還清了。",cat:"vocab",sc:"財務",lv:2},
+{id:"v252",en:"Compound interest really adds up over time.",zh:"複利久了真的會累積得很可觀。",cat:"vocab",sc:"財務",lv:3,note:"compound interest = 複利；add up = 累積起來",bl:["compound","interest"]},
 
 /* ============ 日常會話 · 看電影追劇 ============ */
 {id:"d361",en:"Have you seen anything good lately?",zh:"你最近有看到什麼好看的嗎？",cat:"daily",sc:"看電影追劇",lv:1},
@@ -909,7 +932,7 @@ window.BANK = [
 {id:"d377",en:"Are pets allowed in this building?",zh:"這棟大樓可以養寵物嗎？",cat:"daily",sc:"搬家租屋",lv:1},
 {id:"d378",en:"I'd like to sign a one-year lease.",zh:"我想簽一年的租約。",cat:"daily",sc:"搬家租屋",lv:2,note:"lease = 租約"},
 {id:"d379",en:"The apartment gets a lot of natural light.",zh:"這間公寓採光很好。",cat:"daily",sc:"搬家租屋",lv:2},
-{id:"d380",en:"It's a bit out of my price range.",zh:"這有點超出我的預算。",cat:"daily",sc:"搬家租屋",lv:2,note:"price range = 價格範圍"},
+{id:"d609",en:"When is the earliest I can move in?",zh:"我最早什麼時候可以搬進去？",cat:"daily",sc:"搬家租屋",lv:1,note:"move in = 搬進去",bl:["earliest"]},
 
 /* ============ 日常會話 · 美容美髮 ============ */
 {id:"d381",en:"I'd like to get a haircut, just a trim.",zh:"我想剪頭髮，稍微修一下就好。",cat:"daily",sc:"美容美髮",lv:1,note:"trim = 修剪"},
@@ -927,13 +950,13 @@ window.BANK = [
 {id:"d391",en:"My car's making a weird noise when I brake.",zh:"我的車踩煞車的時候有怪聲。",cat:"daily",sc:"修車保養",lv:2},
 {id:"d392",en:"It's time for an oil change.",zh:"該換機油了。",cat:"daily",sc:"修車保養",lv:1},
 {id:"d393",en:"The check engine light just came on.",zh:"引擎警示燈剛剛亮了。",cat:"daily",sc:"修車保養",lv:2},
-{id:"d394",en:"I think I've got a flat tire.",zh:"我覺得我爆胎了。",cat:"daily",sc:"修車保養",lv:1,note:"flat tire = 爆胎、沒氣的輪胎"},
 {id:"d395",en:"How long will the repair take?",zh:"修理要多久？",cat:"daily",sc:"修車保養",lv:1},
 {id:"d396",en:"Can you give me a rough estimate first?",zh:"可以先給我一個大概的估價嗎？",cat:"daily",sc:"修車保養",lv:2,note:"rough estimate = 粗估"},
 {id:"d397",en:"The battery died, so I need a jump start.",zh:"電瓶沒電了，我需要接電發動。",cat:"daily",sc:"修車保養",lv:3,note:"jump start = 借電發動"},
 {id:"d398",en:"Is it still covered under warranty?",zh:"這還在保固範圍內嗎？",cat:"daily",sc:"修車保養",lv:2,note:"warranty = 保固"},
 {id:"d399",en:"I'll leave the car here and pick it up tomorrow.",zh:"我把車留在這裡，明天再來牽。",cat:"daily",sc:"修車保養",lv:2},
 {id:"d400",en:"The air conditioning isn't blowing cold air.",zh:"冷氣吹不出冷風。",cat:"daily",sc:"修車保養",lv:2},
+{id:"d616",en:"The windshield wipers need replacing.",zh:"雨刷該換了。",cat:"daily",sc:"修車保養",lv:2,note:"windshield wiper = 雨刷；need + V-ing = 需要被…",bl:["wipers"]},
 
 /* ============ 日常會話 · 下廚料理 ============ */
 {id:"d401",en:"What should we make for dinner tonight?",zh:"我們今晚晚餐要煮什麼？",cat:"daily",sc:"下廚料理",lv:1},
@@ -948,8 +971,6 @@ window.BANK = [
 {id:"d410",en:"Taste it and tell me if it needs anything.",zh:"嚐嚐看，跟我說還需不需要加什麼。",cat:"daily",sc:"下廚料理",lv:2},
 
 /* ============ 日常會話 · 約會戀愛 ============ */
-{id:"d411",en:"Would you like to grab a coffee sometime?",zh:"改天要不要一起喝杯咖啡？",cat:"daily",sc:"約會戀愛",lv:1},
-{id:"d412",en:"I had a really great time tonight.",zh:"我今晚過得很開心。",cat:"daily",sc:"約會戀愛",lv:1},
 {id:"d413",en:"How did you two meet?",zh:"你們兩個是怎麼認識的？",cat:"daily",sc:"約會戀愛",lv:1},
 {id:"d414",en:"We hit it off right away.",zh:"我們一見面就很合得來。",cat:"daily",sc:"約會戀愛",lv:2,note:"hit it off = 一拍即合"},
 {id:"d415",en:"I think I'm falling for him.",zh:"我覺得我愛上他了。",cat:"daily",sc:"約會戀愛",lv:2,note:"fall for someone = 愛上某人"},
@@ -958,6 +979,8 @@ window.BANK = [
 {id:"d418",en:"We decided to take things slow.",zh:"我們決定慢慢來。",cat:"daily",sc:"約會戀愛",lv:2},
 {id:"d419",en:"Long-distance relationships are really hard to maintain.",zh:"遠距離戀愛真的很難維持。",cat:"daily",sc:"約會戀愛",lv:3},
 {id:"d420",en:"Happy anniversary! I made a reservation at your favorite place.",zh:"紀念日快樂！我訂了你最喜歡的那家店。",cat:"daily",sc:"約會戀愛",lv:2},
+{id:"d595",en:"Are you seeing anyone right now?",zh:"你現在有在跟誰交往嗎？",cat:"daily",sc:"約會戀愛",lv:1,note:"see someone = 跟某人交往",bl:["seeing"]},
+{id:"d596",en:"I think we want different things in the long run.",zh:"我覺得長遠來看，我們想要的東西不一樣。",cat:"daily",sc:"約會戀愛",lv:3,note:"in the long run = 長遠來看",bl:["different","run"]},
 
 /* ============ 日常會話 · 面試求職 ============ */
 {id:"d421",en:"Could you tell me a little about yourself?",zh:"可以簡單介紹一下你自己嗎？",cat:"daily",sc:"面試求職",lv:1},
@@ -984,16 +1007,16 @@ window.BANK = [
 {id:"d440",en:"I'll send out the meeting notes this afternoon.",zh:"我今天下午會把會議紀錄寄出去。",cat:"daily",sc:"開會簡報",lv:2},
 
 /* ============ 日常會話 · 銀行郵局 ============ */
-{id:"d441",en:"I'd like to open a savings account.",zh:"我想開一個儲蓄帳戶。",cat:"daily",sc:"銀行郵局",lv:1},
 {id:"d442",en:"I need to transfer some money overseas.",zh:"我需要匯一些錢到國外。",cat:"daily",sc:"銀行郵局",lv:2},
 {id:"d443",en:"How much is the fee for an international transfer?",zh:"國際匯款的手續費是多少？",cat:"daily",sc:"銀行郵局",lv:2},
 {id:"d444",en:"My card got stuck in the ATM.",zh:"我的卡被提款機吃掉了。",cat:"daily",sc:"銀行郵局",lv:2},
 {id:"d445",en:"I think there's an error on my statement.",zh:"我覺得我的對帳單有錯。",cat:"daily",sc:"銀行郵局",lv:2,note:"statement = 對帳單"},
 {id:"d446",en:"I'd like to send this package by registered mail.",zh:"我想用掛號寄這個包裹。",cat:"daily",sc:"銀行郵局",lv:2,note:"registered mail = 掛號信"},
-{id:"d447",en:"How long will it take to arrive?",zh:"大概多久會寄到？",cat:"daily",sc:"銀行郵局",lv:1},
 {id:"d448",en:"I'd like to report a lost credit card.",zh:"我要掛失信用卡。",cat:"daily",sc:"銀行郵局",lv:2},
 {id:"d449",en:"Do I need to bring my ID?",zh:"我需要帶身分證嗎？",cat:"daily",sc:"銀行郵局",lv:1},
 {id:"d450",en:"Can I pick up a package for someone else?",zh:"我可以幫別人領包裹嗎？",cat:"daily",sc:"銀行郵局",lv:2},
+{id:"d593",en:"How much does it cost to send this by express?",zh:"寄快捷要多少錢？",cat:"daily",sc:"銀行郵局",lv:1,note:"by express = 用快捷（郵件）",bl:["express"]},
+{id:"d594",en:"I'd like to deposit this check into my account.",zh:"我想把這張支票存進我的帳戶。",cat:"daily",sc:"銀行郵局",lv:2,note:"deposit = 存款",bl:["deposit"]},
 
 /* ============ 日常會話 · 生病請假 ============ */
 {id:"d451",en:"I'm not feeling well, so I'm going to stay home today.",zh:"我身體不太舒服，今天要在家休息。",cat:"daily",sc:"生病請假",lv:1},
@@ -1009,31 +1032,30 @@ window.BANK = [
 
 /* ============ 日常會話 · 鄰居社區 ============ */
 {id:"d461",en:"Hi, I just moved in next door.",zh:"嗨，我剛搬到你隔壁。",cat:"daily",sc:"鄰居社區",lv:1},
-{id:"d462",en:"Let me know if you ever need anything.",zh:"如果你需要什麼儘管跟我說。",cat:"daily",sc:"鄰居社區",lv:1},
 {id:"d463",en:"Could you keep the noise down a little at night?",zh:"晚上可以稍微小聲一點嗎？",cat:"daily",sc:"鄰居社區",lv:2,note:"keep the noise down = 降低音量"},
 {id:"d464",en:"I think this package was delivered to me by mistake.",zh:"這個包裹好像被誤送到我這裡了。",cat:"daily",sc:"鄰居社區",lv:2},
 {id:"d465",en:"Would you mind watering my plants while I'm away?",zh:"我不在的時候可以幫我澆花嗎？",cat:"daily",sc:"鄰居社區",lv:2},
 {id:"d466",en:"Which day is recycling collected here?",zh:"這裡哪一天收資源回收？",cat:"daily",sc:"鄰居社區",lv:2},
 {id:"d467",en:"The elevator is out of order again.",zh:"電梯又故障了。",cat:"daily",sc:"鄰居社區",lv:2,note:"out of order = 故障"},
-{id:"d468",en:"We're having a small get-together on Saturday, you should come.",zh:"我們週六有個小聚會，你也來吧。",cat:"daily",sc:"鄰居社區",lv:2,note:"get-together = 聚會"},
 {id:"d469",en:"Someone keeps parking in my spot.",zh:"一直有人停在我的車位。",cat:"daily",sc:"鄰居社區",lv:2},
 {id:"d470",en:"It's nice to have neighbors who look out for each other.",zh:"有會互相照應的鄰居真好。",cat:"daily",sc:"鄰居社區",lv:3,note:"look out for = 照應、照顧"},
+{id:"d607",en:"Do you know a good plumber around here?",zh:"你知道這附近有不錯的水電工嗎？",cat:"daily",sc:"鄰居社區",lv:1,note:"plumber = 水管工、水電工",bl:["plumber"]},
+{id:"d608",en:"There's a community meeting in the lobby on Sunday.",zh:"週日在大廳有住戶大會。",cat:"daily",sc:"鄰居社區",lv:2,note:"lobby = 大廳",bl:["community","lobby"]},
 
 /* ============ 旅遊英文 · 火車地鐵 ============ */
 {id:"t241",en:"Which line goes to the city center?",zh:"哪一條線會到市中心？",cat:"travel",sc:"火車地鐵",lv:1},
-{id:"t242",en:"Do I need to change trains?",zh:"我需要轉車嗎？",cat:"travel",sc:"火車地鐵",lv:1},
-{id:"t243",en:"Excuse me, I think you're in my seat.",zh:"不好意思，你好像坐到我的位子了。",cat:"travel",sc:"火車地鐵",lv:1},
 {id:"t244",en:"How many stops is it from here?",zh:"從這裡要坐幾站？",cat:"travel",sc:"火車地鐵",lv:1},
 {id:"t245",en:"I'd like a round-trip ticket to Oxford.",zh:"我要一張到牛津的來回票。",cat:"travel",sc:"火車地鐵",lv:2,note:"round-trip = 來回；one-way = 單程"},
 {id:"t246",en:"Which platform does the train leave from?",zh:"火車從哪個月台出發？",cat:"travel",sc:"火車地鐵",lv:2},
 {id:"t247",en:"I think I missed my stop.",zh:"我好像坐過站了。",cat:"travel",sc:"火車地鐵",lv:2},
 {id:"t248",en:"Is there a day pass for unlimited rides?",zh:"有沒有可以無限搭乘的一日票？",cat:"travel",sc:"火車地鐵",lv:2},
-{id:"t249",en:"The train is delayed by about fifteen minutes.",zh:"火車大約誤點十五分鐘。",cat:"travel",sc:"火車地鐵",lv:2},
 {id:"t250",en:"Does this train stop at the airport?",zh:"這班車有停機場嗎？",cat:"travel",sc:"火車地鐵",lv:1},
+{id:"t396",en:"Which exit is closest to the museum?",zh:"哪個出口離博物館最近？",cat:"travel",sc:"火車地鐵",lv:1,bl:["exit"]},
+{id:"t397",en:"Mind the gap between the train and the platform.",zh:"請注意列車與月台間的空隙。",cat:"travel",sc:"火車地鐵",lv:2,note:"mind = 注意（英式廣播常聽到）",bl:["gap"]},
+{id:"t398",en:"Do I tap my card again when I get off?",zh:"下車的時候也要再刷一次卡嗎？",cat:"travel",sc:"火車地鐵",lv:2,note:"tap =（卡片）感應",bl:["tap"]},
 
 /* ============ 旅遊英文 · 入境海關 ============ */
 {id:"t251",en:"I'm here as a tourist, just for a week.",zh:"我是來觀光的，只待一個禮拜。",cat:"travel",sc:"入境海關",lv:1},
-{id:"t252",en:"I'll be staying at a hotel downtown.",zh:"我會住在市區的一間飯店。",cat:"travel",sc:"入境海關",lv:1},
 {id:"t253",en:"Here's my return ticket.",zh:"這是我的回程機票。",cat:"travel",sc:"入境海關",lv:1},
 {id:"t254",en:"I have nothing to declare.",zh:"我沒有需要申報的東西。",cat:"travel",sc:"入境海關",lv:2,note:"declare = （海關）申報"},
 {id:"t255",en:"These are gifts for my friends.",zh:"這些是要送朋友的禮物。",cat:"travel",sc:"入境海關",lv:1},
@@ -1042,11 +1064,11 @@ window.BANK = [
 {id:"t258",en:"It's just some snacks and personal items.",zh:"只是一些零食和個人用品。",cat:"travel",sc:"入境海關",lv:2},
 {id:"t259",en:"This is my first time visiting the country.",zh:"這是我第一次來這個國家。",cat:"travel",sc:"入境海關",lv:1},
 {id:"t260",en:"I'm here for a business conference.",zh:"我來參加一場商務會議。",cat:"travel",sc:"入境海關",lv:2},
+{id:"t391",en:"How much cash am I allowed to bring in?",zh:"我可以帶多少現金入境？",cat:"travel",sc:"入境海關",lv:2,note:"be allowed to = 被允許",bl:["allowed"]},
 
 /* ============ 旅遊英文 · 博物館美術館 ============ */
 {id:"t261",en:"What time does the museum close today?",zh:"博物館今天幾點關門？",cat:"travel",sc:"博物館美術館",lv:1},
 {id:"t262",en:"Is admission free on certain days?",zh:"有哪幾天是免費入場的嗎？",cat:"travel",sc:"博物館美術館",lv:2,note:"admission = 入場（費）"},
-{id:"t263",en:"Can I take photos in here?",zh:"這裡可以拍照嗎？",cat:"travel",sc:"博物館美術館",lv:1},
 {id:"t264",en:"Do you have an audio guide in Chinese?",zh:"有中文的語音導覽嗎？",cat:"travel",sc:"博物館美術館",lv:2},
 {id:"t265",en:"Where can I find the special exhibition?",zh:"特展在哪裡？",cat:"travel",sc:"博物館美術館",lv:2,note:"exhibition = 展覽"},
 {id:"t266",en:"Is there a locker where I can leave my bag?",zh:"有沒有置物櫃可以放包包？",cat:"travel",sc:"博物館美術館",lv:2},
@@ -1054,6 +1076,7 @@ window.BANK = [
 {id:"t268",en:"Is there a guided tour in English?",zh:"有英文的導覽團嗎？",cat:"travel",sc:"博物館美術館",lv:1},
 {id:"t269",en:"How long does it take to see the whole museum?",zh:"要逛完整間博物館大概要多久？",cat:"travel",sc:"博物館美術館",lv:2},
 {id:"t270",en:"The gift shop is on the ground floor.",zh:"紀念品店在一樓。",cat:"travel",sc:"博物館美術館",lv:2,note:"英式 ground floor = 一樓"},
+{id:"t409",en:"Is this piece part of the permanent collection?",zh:"這件作品是常設展的嗎？",cat:"travel",sc:"博物館美術館",lv:3,note:"permanent collection = 常設展",bl:["permanent"]},
 
 /* ============ 旅遊英文 · 主題樂園 ============ */
 {id:"t271",en:"How long is the wait for this ride?",zh:"這個設施要排多久？",cat:"travel",sc:"主題樂園",lv:1},
@@ -1162,6 +1185,7 @@ window.BANK = [
 {id:"v188",en:"It's normal to feel overwhelmed sometimes.",zh:"偶爾覺得招架不住是很正常的。",cat:"vocab",sc:"心理感受",lv:3,note:"overwhelmed = 不知所措、被壓垮的"},
 {id:"v189",en:"He seemed indifferent to the news.",zh:"他對這個消息似乎無動於衷。",cat:"vocab",sc:"心理感受",lv:3,note:"indifferent = 漠不關心的"},
 {id:"v190",en:"I felt nostalgic looking at our old photos.",zh:"看著我們的舊照片，我覺得好懷念。",cat:"vocab",sc:"心理感受",lv:3,note:"nostalgic = 懷舊的"},
+{id:"v261",en:"I felt a bit left out at the party.",zh:"在派對上我覺得有點被冷落。",cat:"vocab",sc:"心理感受",lv:2,note:"left out = 被冷落、被排除在外",bl:["left","out"]},
 
 /* ============ 單字強化 · 法律社會 ============ */
 {id:"v191",en:"Everyone has the right to a fair trial.",zh:"每個人都有接受公平審判的權利。",cat:"vocab",sc:"法律社會",lv:3,note:"trial = 審判"},
@@ -1198,12 +1222,12 @@ window.BANK = [
 {id:"d476",en:"I missed your call earlier. What's up?",zh:"我剛剛漏接你的電話，怎麼了？",cat:"daily",sc:"電話",lv:1},
 
 /* ---- 日常會話 · 閒聊 ---- */
-{id:"d477",en:"So, what do you usually do on weekends?",zh:"那你週末通常都做些什麼？",cat:"daily",sc:"閒聊",lv:1},
 {id:"d478",en:"I can't believe it's already November.",zh:"真不敢相信已經十一月了。",cat:"daily",sc:"閒聊",lv:1},
 {id:"d479",en:"Have you tried that new place around the corner?",zh:"你去過轉角那間新開的店了嗎？",cat:"daily",sc:"閒聊",lv:2,note:"around the corner = 就在附近、轉角"},
 {id:"d480",en:"Time flies when you're having fun.",zh:"快樂的時光總是過得特別快。",cat:"daily",sc:"閒聊",lv:2,note:"常用俗語"},
 {id:"d481",en:"Anything exciting planned for the holidays?",zh:"假期有什麼好玩的計畫嗎？",cat:"daily",sc:"閒聊",lv:2,note:"口語會省略開頭的 Do you have"},
 {id:"d482",en:"I've been meaning to ask you about that.",zh:"我一直想問你那件事。",cat:"daily",sc:"閒聊",lv:2,note:"have been meaning to = 一直想要（但還沒做）"},
+{id:"d618",en:"How's your new job treating you?",zh:"新工作還順利嗎？",cat:"daily",sc:"閒聊",lv:2,note:"How's ~ treating you? = ~對你還好嗎、還順利嗎",bl:["treating"]},
 
 /* ---- 日常會話 · 約時間 ---- */
 {id:"d483",en:"Does Thursday afternoon work for you?",zh:"週四下午你可以嗎？",cat:"daily",sc:"約時間",lv:1,note:"work for you = 對你來說方便"},
@@ -1232,12 +1256,12 @@ window.BANK = [
 {id:"d500",en:"Are you using this machine?",zh:"你在用這台機器嗎？",cat:"daily",sc:"健身房",lv:1},
 {id:"d501",en:"Mind if I work in with you?",zh:"介意我跟你輪流用嗎？",cat:"daily",sc:"健身房",lv:3,note:"work in = 健身房用語，組間休息時輪流用器材"},
 {id:"d502",en:"I'm trying to build up my core strength.",zh:"我正在練核心肌力。",cat:"daily",sc:"健身房",lv:2,note:"core = 核心肌群"},
-{id:"d503",en:"My legs are still sore from yesterday's workout.",zh:"我的腿還在痠，昨天練太兇了。",cat:"daily",sc:"健身房",lv:2,note:"sore = 痠痛"},
 {id:"d504",en:"Could you show me how to adjust the seat?",zh:"可以教我怎麼調整座椅嗎？",cat:"daily",sc:"健身房",lv:1},
 {id:"d505",en:"I usually do cardio before lifting weights.",zh:"我通常先做有氧再練重訓。",cat:"daily",sc:"健身房",lv:2,note:"cardio = 有氧運動；lift weights = 重訓"},
 {id:"d506",en:"Don't forget to wipe down the bench when you're done.",zh:"用完別忘了把椅子擦乾淨。",cat:"daily",sc:"健身房",lv:2,note:"wipe down = 擦拭"},
-{id:"d507",en:"I've been going three times a week.",zh:"我最近每週去三次。",cat:"daily",sc:"健身房",lv:1},
 {id:"d508",en:"Take it easy, you don't want to pull a muscle.",zh:"慢慢來，小心拉傷。",cat:"daily",sc:"健身房",lv:2,note:"pull a muscle = 拉傷肌肉"},
+{id:"d603",en:"Can I get a free trial pass before signing up?",zh:"我可以先拿免費體驗券，再決定要不要入會嗎？",cat:"daily",sc:"健身房",lv:2,note:"sign up = 報名、入會；trial = 試用",bl:["trial"]},
+{id:"d604",en:"How many sets do you have left?",zh:"你還剩幾組？",cat:"daily",sc:"健身房",lv:1,note:"set =（重訓的）一組；健身房等器材時常用",bl:["sets"]},
 
 /* ---- 日常會話 · 牙醫藥局 ---- */
 {id:"d509",en:"I have a toothache on the left side.",zh:"我左邊的牙齒在痛。",cat:"daily",sc:"牙醫藥局",lv:1},
@@ -1256,12 +1280,12 @@ window.BANK = [
 {id:"d520",en:"Can everyone see my screen?",zh:"大家看得到我的畫面嗎？",cat:"daily",sc:"遠距工作",lv:1},
 {id:"d521",en:"Sorry, my internet dropped for a second.",zh:"抱歉，我網路剛剛斷了一下。",cat:"daily",sc:"遠距工作",lv:2,note:"drop = 斷線"},
 {id:"d522",en:"I'll turn my camera off to save bandwidth.",zh:"我先關鏡頭，省一點頻寬。",cat:"daily",sc:"遠距工作",lv:2,note:"bandwidth = 頻寬"},
-{id:"d523",en:"Let's hop on a quick call instead of emailing back and forth.",zh:"我們直接開個短會吧，不要一直來回寄信。",cat:"daily",sc:"遠距工作",lv:3,note:"hop on a call = 開個電話會議；back and forth = 來來回回"},
 {id:"d524",en:"I work from home on Mondays and Fridays.",zh:"我週一和週五在家工作。",cat:"daily",sc:"遠距工作",lv:1},
 {id:"d525",en:"It's hard to separate work from home life.",zh:"工作和生活很難分開。",cat:"daily",sc:"遠距工作",lv:2},
 {id:"d526",en:"I'll drop the link in the chat.",zh:"我把連結貼在聊天室。",cat:"daily",sc:"遠距工作",lv:2,note:"drop = 口語的「丟、貼」"},
 {id:"d527",en:"We're in different time zones, so let's find a time that works for both of us.",zh:"我們在不同時區，找個雙方都方便的時間吧。",cat:"daily",sc:"遠距工作",lv:3,note:"time zone = 時區"},
 {id:"d528",en:"I'm going to step away for five minutes.",zh:"我先離開五分鐘。",cat:"daily",sc:"遠距工作",lv:2,note:"step away = 暫時離開"},
+{id:"d615",en:"My status says busy, but feel free to message me.",zh:"我的狀態顯示忙碌，但還是可以傳訊息給我。",cat:"daily",sc:"遠距工作",lv:2,note:"status =（通訊軟體上的）狀態",bl:["status"]},
 
 /* ---- 日常會話 · 婚禮節慶 ---- */
 {id:"d529",en:"Congratulations on your engagement!",zh:"恭喜你們訂婚！",cat:"daily",sc:"婚禮節慶",lv:1,note:"engagement = 訂婚"},
@@ -1271,9 +1295,9 @@ window.BANK = [
 {id:"d533",en:"The bride looked absolutely stunning.",zh:"新娘美得讓人驚豔。",cat:"daily",sc:"婚禮節慶",lv:2,note:"stunning = 令人驚豔的"},
 {id:"d534",en:"Are you doing anything special for Christmas?",zh:"你聖誕節有特別要做什麼嗎？",cat:"daily",sc:"婚禮節慶",lv:1},
 {id:"d535",en:"I'd like to propose a toast to the happy couple.",zh:"我想敬這對新人一杯。",cat:"daily",sc:"婚禮節慶",lv:3,note:"propose a toast = 提議舉杯敬酒"},
-{id:"d536",en:"Thanks so much for having us.",zh:"非常謝謝你們邀請我們來。",cat:"daily",sc:"婚禮節慶",lv:2,note:"having us = 招待我們"},
 {id:"d537",en:"We usually have a big family dinner on New Year's Eve.",zh:"我們除夕通常會吃一頓團圓飯。",cat:"daily",sc:"婚禮節慶",lv:2},
 {id:"d538",en:"I still need to buy a gift for the baby shower.",zh:"我還得去買迎嬰派對的禮物。",cat:"daily",sc:"婚禮節慶",lv:2,note:"baby shower = 迎嬰派對"},
+{id:"d614",en:"We're giving them cash in a red envelope.",zh:"我們打算包紅包給他們。",cat:"daily",sc:"婚禮節慶",lv:2,note:"red envelope = 紅包",bl:["envelope"]},
 
 /* ---- 日常會話 · 外送叫車 ---- */
 {id:"d539",en:"My driver is two minutes away.",zh:"我的司機還有兩分鐘到。",cat:"daily",sc:"外送叫車",lv:1},
@@ -1290,7 +1314,6 @@ window.BANK = [
 /* ---- 日常會話 · 客服申訴 ---- */
 {id:"d549",en:"I keep getting transferred to different departments.",zh:"我一直被轉接到不同的部門。",cat:"daily",sc:"客服申訴",lv:2,note:"transfer = 轉接"},
 {id:"d550",en:"I was charged twice for the same order.",zh:"同一筆訂單被扣了兩次款。",cat:"daily",sc:"客服申訴",lv:2,note:"be charged = 被收費"},
-{id:"d551",en:"Could I speak to a manager, please?",zh:"可以請主管來跟我談嗎？",cat:"daily",sc:"客服申訴",lv:1},
 {id:"d552",en:"I'd like to cancel my subscription.",zh:"我想取消訂閱。",cat:"daily",sc:"客服申訴",lv:1},
 {id:"d553",en:"This is the third time I've called about this.",zh:"這件事我已經打來第三次了。",cat:"daily",sc:"客服申訴",lv:2},
 {id:"d554",en:"Can you give me a reference number for this call?",zh:"可以給我這通電話的案件編號嗎？",cat:"daily",sc:"客服申訴",lv:2,note:"reference number = 案件／參考編號"},
@@ -1298,18 +1321,19 @@ window.BANK = [
 {id:"d556",en:"When can I expect a refund?",zh:"我大概什麼時候會收到退款？",cat:"daily",sc:"客服申訴",lv:2},
 {id:"d557",en:"The product stopped working after just one week.",zh:"這產品才用一週就壞了。",cat:"daily",sc:"客服申訴",lv:1},
 {id:"d558",en:"I'd appreciate it if you could look into this.",zh:"如果你能幫我查一下，我會很感謝。",cat:"daily",sc:"客服申訴",lv:3,note:"look into = 調查、了解"},
+{id:"d606",en:"I was promised a callback, but no one ever called.",zh:"說好會回電給我，結果根本沒人打來。",cat:"daily",sc:"客服申訴",lv:2,note:"callback = 回電",bl:["callback"]},
 
 /* ---- 日常會話 · 室友相處 ---- */
 {id:"d559",en:"Whose turn is it to take out the trash?",zh:"這次輪到誰倒垃圾？",cat:"daily",sc:"室友相處",lv:1,note:"whose turn = 輪到誰"},
-{id:"d560",en:"Could you keep it down a little? I have an early start tomorrow.",zh:"可以小聲一點嗎？我明天一早要出門。",cat:"daily",sc:"室友相處",lv:2,note:"keep it down = 小聲一點"},
 {id:"d561",en:"Do you mind if I have a friend over this weekend?",zh:"這週末我帶朋友來家裡你介意嗎？",cat:"daily",sc:"室友相處",lv:2,note:"have someone over = 請人來家裡"},
 {id:"d562",en:"Someone ate my leftovers again.",zh:"又有人吃掉我的剩菜了。",cat:"daily",sc:"室友相處",lv:1,note:"leftovers = 剩菜"},
 {id:"d563",en:"Let's split the utility bills evenly.",zh:"水電費我們平分吧。",cat:"daily",sc:"室友相處",lv:2,note:"utility bills = 水電瓦斯費"},
 {id:"d564",en:"Please don't leave dirty dishes in the sink.",zh:"請不要把髒碗留在水槽裡。",cat:"daily",sc:"室友相處",lv:1},
-{id:"d565",en:"We're out of toilet paper. I'll grab some on my way home.",zh:"衛生紙沒了，我回家路上順便買。",cat:"daily",sc:"室友相處",lv:2,note:"be out of = 用完了"},
 {id:"d566",en:"Can we set up a cleaning schedule?",zh:"我們可以排個打掃輪值表嗎？",cat:"daily",sc:"室友相處",lv:2},
 {id:"d567",en:"I'll be away next week, so feel free to use my desk.",zh:"我下週不在，我的書桌你可以隨便用。",cat:"daily",sc:"室友相處",lv:2,note:"feel free to = 儘管、隨意"},
-{id:"d568",en:"Thanks for watering my plants while I was gone.",zh:"謝謝你在我不在的時候幫我澆花。",cat:"daily",sc:"室友相處",lv:2},
+{id:"d610",en:"Could you knock before coming into my room?",zh:"進我房間前可以先敲門嗎？",cat:"daily",sc:"室友相處",lv:1,bl:["knock"]},
+{id:"d611",en:"Let's make a rule about overnight guests.",zh:"我們來訂個留宿訪客的規矩吧。",cat:"daily",sc:"室友相處",lv:2,note:"overnight guest = 留下來過夜的客人",bl:["overnight"]},
+{id:"d612",en:"Your alarm went off for an hour this morning.",zh:"你的鬧鐘今天早上響了一個小時。",cat:"daily",sc:"室友相處",lv:2,note:"go off =（鬧鐘、警報）響起",bl:["alarm","went"]},
 
 /* ---- 日常會話 · 運動比賽 ---- */
 {id:"d569",en:"Are you a big sports fan?",zh:"你很愛看運動比賽嗎？",cat:"daily",sc:"運動比賽",lv:1},
@@ -1343,32 +1367,32 @@ window.BANK = [
 {id:"t321",en:"Do you have any tables available for two right now?",zh:"現在有兩個人的空位嗎？",cat:"travel",sc:"訂位",lv:1,note:"available = 有空的"},
 {id:"t322",en:"Could we get a table by the window?",zh:"可以給我們靠窗的位子嗎？",cat:"travel",sc:"訂位",lv:1},
 {id:"t323",en:"Do you take reservations, or is it first come, first served?",zh:"你們接受訂位嗎？還是現場先到先入座？",cat:"travel",sc:"訂位",lv:2,note:"first come, first served = 先到先服務"},
-{id:"t324",en:"I'd like to change my reservation from seven to eight.",zh:"我想把訂位從七點改到八點。",cat:"travel",sc:"訂位",lv:2},
 {id:"t325",en:"We're running about fifteen minutes late. Can you hold our table?",zh:"我們大概會晚十五分鐘到，可以幫我們保留位子嗎？",cat:"travel",sc:"訂位",lv:2,note:"run late = 遲到；hold = 保留"},
 {id:"t326",en:"Is there a dress code?",zh:"有服裝規定嗎？",cat:"travel",sc:"訂位",lv:2,note:"dress code = 服裝規定"},
+{id:"t410",en:"Is there a corkage fee if we bring our own wine?",zh:"如果我們自己帶酒，要收開瓶費嗎？",cat:"travel",sc:"訂位",lv:3,note:"corkage fee = 開瓶費",bl:["corkage"]},
 
 /* ---- 旅遊英文 · 飛機上 ---- */
 {id:"t327",en:"Could I have a blanket, please?",zh:"可以給我一條毯子嗎？",cat:"travel",sc:"飛機上",lv:1},
-{id:"t328",en:"Could you wake me up for the meal service?",zh:"送餐的時候可以叫醒我嗎？",cat:"travel",sc:"飛機上",lv:2},
-{id:"t329",en:"Would you mind switching seats so I can sit with my friend?",zh:"你介意跟我換位子嗎？這樣我可以坐朋友旁邊。",cat:"travel",sc:"飛機上",lv:2},
-{id:"t330",en:"Could you help me put my bag in the overhead bin?",zh:"可以幫我把包包放進上方的置物櫃嗎？",cat:"travel",sc:"飛機上",lv:2,note:"overhead bin = 座位上方行李櫃"},
 {id:"t331",en:"What time do we land, local time?",zh:"當地時間幾點降落？",cat:"travel",sc:"飛機上",lv:1},
 {id:"t332",en:"I'll have the chicken, and just water for me, please.",zh:"我要雞肉餐，飲料給我水就好。",cat:"travel",sc:"飛機上",lv:1},
+{id:"t406",en:"When will the seatbelt sign go off?",zh:"安全帶燈號什麼時候會熄？",cat:"travel",sc:"飛機上",lv:2,note:"go off =（燈）熄滅",bl:["seatbelt"]},
+{id:"t407",en:"Do you have anything for an earache? My ears won't pop.",zh:"有治耳朵痛的東西嗎？我的耳朵一直塞住。",cat:"travel",sc:"飛機上",lv:3,note:"pop =（耳壓）恢復、耳朵「啵」一聲通了",bl:["earache"]},
+{id:"t408",en:"Is it okay if I recline my seat?",zh:"我可以把椅背往後倒嗎？",cat:"travel",sc:"飛機上",lv:1,note:"recline = 向後傾斜",bl:["recline"]},
 
 /* ---- 旅遊英文 · 退稅購物 ---- */
 {id:"t333",en:"Is this shop tax-free for tourists?",zh:"這間店觀光客可以免稅嗎？",cat:"travel",sc:"退稅購物",lv:1},
 {id:"t334",en:"Do I need to show my passport for the tax refund?",zh:"退稅需要出示護照嗎？",cat:"travel",sc:"退稅購物",lv:1,note:"tax refund = 退稅"},
-{id:"t335",en:"Where's the tax refund counter at the airport?",zh:"機場的退稅櫃台在哪裡？",cat:"travel",sc:"退稅購物",lv:1},
 {id:"t336",en:"Is there a minimum amount to qualify for a refund?",zh:"要買到一定金額才能退稅嗎？",cat:"travel",sc:"退稅購物",lv:3,note:"qualify for = 符合資格"},
 {id:"t337",en:"Can I get the refund in cash instead of on my card?",zh:"退稅可以拿現金，不要退到卡裡嗎？",cat:"travel",sc:"退稅購物",lv:2},
 {id:"t338",en:"Please don't open the sealed bag before you leave the country.",zh:"出境前請不要打開封好的袋子。",cat:"travel",sc:"退稅購物",lv:2,note:"sealed = 密封的"},
+{id:"t401",en:"Can I get this shipped to my hotel?",zh:"可以幫我把這個寄到飯店嗎？",cat:"travel",sc:"退稅購物",lv:2,note:"get something shipped = 把東西寄出",bl:["shipped"]},
 
 /* ---- 旅遊英文 · 回程 ---- */
 {id:"t339",en:"Can I check out late? My flight isn't until the evening.",zh:"可以晚一點退房嗎？我的班機晚上才飛。",cat:"travel",sc:"回程",lv:2,note:"not until = 直到…才"},
 {id:"t340",en:"Could I leave my luggage here after checking out?",zh:"退房後可以把行李寄放在這裡嗎？",cat:"travel",sc:"回程",lv:1},
-{id:"t341",en:"How early should I get to the airport?",zh:"我應該提早多久到機場？",cat:"travel",sc:"回程",lv:1},
 {id:"t342",en:"My suitcase is overweight. Can I move some things to my carry-on?",zh:"我的行李超重了，可以把一些東西移到手提行李嗎？",cat:"travel",sc:"回程",lv:2,note:"carry-on = 手提行李"},
 {id:"t343",en:"I'm going to miss this place.",zh:"我會想念這裡的。",cat:"travel",sc:"回程",lv:1},
+{id:"t399",en:"Can I check in online for my flight home?",zh:"回程班機可以線上報到嗎？",cat:"travel",sc:"回程",lv:1,note:"check in online = 線上報到",bl:["online"]},
 
 /* ---- 旅遊英文 · 寄送 ---- */
 {id:"t344",en:"I'd like to send this package to Taiwan.",zh:"我想把這個包裹寄到台灣。",cat:"travel",sc:"寄送",lv:1},
@@ -1411,35 +1435,35 @@ window.BANK = [
 {id:"t375",en:"Is there an ATM inside the store?",zh:"店裡有提款機嗎？",cat:"travel",sc:"便利商店超市",lv:1},
 {id:"t376",en:"Do you have any cold medicine or painkillers?",zh:"你們有賣感冒藥或止痛藥嗎？",cat:"travel",sc:"便利商店超市",lv:2,note:"painkiller = 止痛藥"},
 {id:"t377",en:"I'm looking for something without peanuts. I'm allergic.",zh:"我在找不含花生的東西，我會過敏。",cat:"travel",sc:"便利商店超市",lv:2},
-{id:"t378",en:"What time does the store close?",zh:"這家店幾點關門？",cat:"travel",sc:"便利商店超市",lv:1},
+{id:"t400",en:"Is this store open twenty-four hours?",zh:"這家店是二十四小時營業嗎？",cat:"travel",sc:"便利商店超市",lv:1,bl:["twenty-four"]},
 
 /* ---- 旅遊英文 · 旅途生病 ---- */
 {id:"t379",en:"I think I have food poisoning.",zh:"我覺得我食物中毒了。",cat:"travel",sc:"旅途生病",lv:2,note:"food poisoning = 食物中毒"},
 {id:"t380",en:"Is there a clinic that speaks English nearby?",zh:"附近有會說英文的診所嗎？",cat:"travel",sc:"旅途生病",lv:2},
 {id:"t381",en:"I need something for motion sickness.",zh:"我需要暈車藥。",cat:"travel",sc:"旅途生病",lv:2,note:"motion sickness = 暈車／暈船"},
-{id:"t382",en:"I got a bad sunburn yesterday.",zh:"我昨天曬傷得很嚴重。",cat:"travel",sc:"旅途生病",lv:1},
 {id:"t383",en:"Will my travel insurance cover this?",zh:"我的旅遊保險會給付這個嗎？",cat:"travel",sc:"旅途生病",lv:2,note:"cover = 保險給付"},
 {id:"t384",en:"Could you write down the name of the medicine for me?",zh:"可以把藥名寫給我嗎？",cat:"travel",sc:"旅途生病",lv:2},
 {id:"t385",en:"I think the altitude is making me feel sick.",zh:"我覺得是高度讓我不舒服。",cat:"travel",sc:"旅途生病",lv:3,note:"altitude = 海拔高度"},
 {id:"t386",en:"I got bitten by something and it's swelling up.",zh:"我被不知道什麼東西咬了，現在腫起來了。",cat:"travel",sc:"旅途生病",lv:2,note:"swell up = 腫起來"},
 {id:"t387",en:"Can I get a receipt for my insurance claim?",zh:"可以給我收據讓我申請保險理賠嗎？",cat:"travel",sc:"旅途生病",lv:3,note:"insurance claim = 保險理賠申請"},
 {id:"t388",en:"I think the jet lag is finally catching up with me.",zh:"我覺得時差終於找上我了。",cat:"travel",sc:"旅途生病",lv:3,note:"jet lag = 時差；catch up with = 終於影響到"},
+{id:"t394",en:"I think I'm dehydrated. I feel really dizzy.",zh:"我好像脫水了，頭好暈。",cat:"travel",sc:"旅途生病",lv:2,note:"dehydrated = 脫水的；dizzy = 頭暈的",bl:["dehydrated"]},
 
 /* ---- 旅遊英文 · 換匯付款 ---- */
 {id:"t389",en:"Do you charge a fee for paying by card?",zh:"刷卡要另外收手續費嗎？",cat:"travel",sc:"換匯付款",lv:2},
 {id:"t390",en:"Could I pay in the local currency instead?",zh:"我可以改用當地貨幣付款嗎？",cat:"travel",sc:"換匯付款",lv:2,note:"刷卡選當地貨幣通常比較划算"},
 
 /* ---- 單字強化 · 職場溝通 ---- */
-{id:"v211",en:"Let's prioritize the tasks that affect the client.",zh:"我們先處理會影響到客戶的工作。",cat:"vocab",sc:"職場溝通",lv:2,note:"prioritize = 排優先順序"},
 {id:"v212",en:"Could you clarify what you mean by that?",zh:"你可以說清楚你那是什麼意思嗎？",cat:"vocab",sc:"職場溝通",lv:2,note:"clarify = 釐清、說明"},
 {id:"v213",en:"I'd like to propose a different approach.",zh:"我想提出另一種做法。",cat:"vocab",sc:"職場溝通",lv:2,note:"propose = 提議；approach = 方法"},
 {id:"v214",en:"We need to allocate more budget to marketing.",zh:"我們需要分配更多預算給行銷。",cat:"vocab",sc:"職場溝通",lv:3,note:"allocate = 分配"},
-{id:"v215",en:"The deadline is flexible, but not by much.",zh:"截止日期有彈性，但彈性不大。",cat:"vocab",sc:"職場溝通",lv:2,note:"flexible = 有彈性的"},
 {id:"v216",en:"Thanks for your patience while we sort this out.",zh:"謝謝你耐心等我們把這件事處理好。",cat:"vocab",sc:"職場溝通",lv:2,note:"patience = 耐心；sort out = 解決"},
 {id:"v217",en:"Her feedback was constructive and very specific.",zh:"她的意見很有建設性，而且非常具體。",cat:"vocab",sc:"職場溝通",lv:3,note:"constructive = 有建設性的"},
 {id:"v218",en:"I'll delegate this part to the new intern.",zh:"這部分我會交給新來的實習生。",cat:"vocab",sc:"職場溝通",lv:3,note:"delegate = 委派"},
 {id:"v219",en:"We reached a compromise after a long discussion.",zh:"討論很久之後，我們達成了折衷方案。",cat:"vocab",sc:"職場溝通",lv:3,note:"compromise = 妥協、折衷"},
 {id:"v220",en:"Please keep me updated on any changes.",zh:"有任何變動請隨時讓我知道。",cat:"vocab",sc:"職場溝通",lv:1,note:"keep someone updated = 隨時告知最新狀況"},
+{id:"v248",en:"Can we align on the timeline before Friday?",zh:"我們能在週五前先把時程講好嗎？",cat:"vocab",sc:"職場溝通",lv:3,note:"align on = 對齊、達成共識；timeline = 時程",bl:["align","timeline"]},
+{id:"v249",en:"Could you summarize the main takeaways?",zh:"你可以總結一下重點嗎？",cat:"vocab",sc:"職場溝通",lv:3,note:"summarize = 總結；takeaway = 重點、收穫",bl:["summarize","takeaways"]},
 
 /* ---- 單字強化 · 情緒 ---- */
 {id:"v221",en:"I felt so relieved when I heard the news.",zh:"聽到那個消息時我鬆了一大口氣。",cat:"vocab",sc:"情緒",lv:2,note:"relieved = 鬆了一口氣的"},
@@ -1466,11 +1490,12 @@ window.BANK = [
 
 /* ---- 單字強化 · 金錢 ---- */
 {id:"v238",en:"I'm trying to stick to a budget this month.",zh:"我這個月努力照預算花錢。",cat:"vocab",sc:"金錢",lv:2,note:"stick to a budget = 守住預算"},
-{id:"v239",en:"That restaurant is way too expensive for me.",zh:"那間餐廳對我來說太貴了。",cat:"vocab",sc:"金錢",lv:1},
 {id:"v240",en:"We decided to split the bill evenly.",zh:"我們決定平均分攤帳單。",cat:"vocab",sc:"金錢",lv:2,note:"split the bill = 分攤帳單；evenly = 平均地"},
 {id:"v241",en:"I need to withdraw some cash first.",zh:"我得先領一些現金。",cat:"vocab",sc:"金錢",lv:2,note:"withdraw = 提款"},
 {id:"v242",en:"Rent takes up almost half of my salary.",zh:"房租就吃掉我快一半的薪水。",cat:"vocab",sc:"金錢",lv:2,note:"take up = 佔去；salary = 薪水"},
 {id:"v243",en:"It's a bit pricey, but the quality is worth it.",zh:"有點貴，但品質值得。",cat:"vocab",sc:"金錢",lv:2,note:"pricey = 貴的（口語）"},
 {id:"v244",en:"I'm saving up for a new laptop.",zh:"我在存錢買新筆電。",cat:"vocab",sc:"金錢",lv:1,note:"save up for = 為了…存錢"},
-{id:"v245",en:"I can't afford to eat out every day.",zh:"我沒辦法每天都在外面吃。",cat:"vocab",sc:"金錢",lv:2,note:"afford = 負擔得起"}
+{id:"v245",en:"I can't afford to eat out every day.",zh:"我沒辦法每天都在外面吃。",cat:"vocab",sc:"金錢",lv:2,note:"afford = 負擔得起"},
+{id:"v253",en:"This coupon expires at the end of the month.",zh:"這張優惠券月底到期。",cat:"vocab",sc:"金錢",lv:2,note:"coupon = 優惠券；expire = 到期",bl:["coupon","expires"]},
+{id:"v254",en:"Online shopping makes it too easy to overspend.",zh:"網購讓人太容易花過頭了。",cat:"vocab",sc:"金錢",lv:2,note:"overspend = 超支、花太多",bl:["overspend"]}
 ];
