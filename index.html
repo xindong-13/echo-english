@@ -648,7 +648,7 @@ nav button.on::before{content:'';position:absolute;top:0;left:30%;right:30%;heig
    ====================================================================== */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const KEY='echo.v1';
-const APPVER='echo-v32';   // 更新腳本會自動同步這個數字，用來確認手機跑的是哪一版
+const APPVER='echo-v33';   // 更新腳本會自動同步這個數字，用來確認手機跑的是哪一版
 
 /* ---------- 儲存 ---------- */
 /* 句子進度重置：把 EPOCH 加 1 就會在下次開 App 時清掉所有句子進度（保留金鑰、設定、自訂句、文章、連續天數） */
@@ -1762,13 +1762,17 @@ function touchStreak(){
 }
 
 function step(){
+  if(F.mode==='vocab' && qi>=Q.length && Q.length) Q.push(null);   // 單字無限出題
   if(qi>=Q.length) return finishRound();
   if(F.mode==='vocab' && !Q[qi]) Q[qi]=vocNext();
   cur=Q[qi];
   if(ROUND.review && cur) F.mode=cur.rm;            // 畢業複習：每題各自的模式
   $('#btnTrash').style.display = F.mode==='quick' ? 'none' : '';
   $('#cStage').classList.remove('typing');
-  $('#progBar').style.width=(qi/Q.length*100)+'%';
+  // 單字沒有固定題數，進度條改顯示今天的單字目標進度
+  $('#progBar').style.width = F.mode==='vocab'
+    ? (goalOf('vocab')?Math.min(100,doneOf('vocab')/goalOf('vocab')*100):0)+'%'
+    : (qi/Q.length*100)+'%';
   $('#btnPrev').disabled = qi===0;
   if(F.mode==='vocab') return stepVocab();
   if(F.mode==='quick') return stepQuick();
@@ -2711,7 +2715,7 @@ function vocWeight(w){
   return 1;
 }
 function vocNext(){
-  const lv=S.voc.lv, used=new Set(Q.filter(Boolean).map(q=>q.id));
+  const lv=S.voc.lv, used=new Set(Q.slice(-30).filter(Boolean).map(q=>q.id));   // 最近 30 題出過的字先不重複
   const live=vocLive().filter(w=>!used.has(w.id));
   const low=live.filter(w=>w.lv<lv), here=live.filter(w=>w.lv===lv);
   const src = (lv>1 && low.length && (Math.random()<0.25 || !here.length)) ? low : (here.length?here:live);
@@ -2770,7 +2774,7 @@ function renderVocHome(){
   $('#btnStart').disabled=!vocLive().length;
 }
 function startVocab(){
-  Q=new Array(+S.set.len).fill(null);
+  Q=[null];                                      // 單字不分回合：答完一題就再補一題，按「結束」才停
   qi=0; ROUND.wrongOnly=false; ROUND.review=false; roundLogged.clear();
   $('#pHome').style.display='none'; $('#pRun').style.display='';
   step();
@@ -2778,7 +2782,7 @@ function startVocab(){
 function stepVocab(){
   if(!cur){ Q.length=qi; return finishRound(); }
   const e2c=cur.dir==='e2c';
-  $('#cScene').textContent=`${qi+1} / ${Q.length}　·　Level ${cur.lv}　·　${e2c?'看英文選中文':'看中文選英文'}`;
+  $('#cScene').textContent=`第 ${qi+1} 題　·　今日 ${doneOf('vocab')} / ${goalOf('vocab')||'–'}　·　Level ${cur.lv}　·　${e2c?'看英文選中文':'看中文選英文'}`;
   $('#cStage').innerHTML=`
     ${e2c?`<div class="en" style="font-size:30px">${esc(cur.en)}</div>`:`<div class="zh" style="font-size:24px;font-weight:600">${esc(cur.zh)}</div>`}
     <div class="tiny" style="margin-top:6px">${esc(cur.pos)}</div>
@@ -4245,7 +4249,7 @@ $('#setRate').addEventListener('input',e=>{S.set.rate=+e.target.value;$('#rateVa
 $('#setRate').addEventListener('change',()=>speak('This is the reading speed.'));
 $('#setLen').addEventListener('change',e=>{S.set.len=+e.target.value;save();});
 function renderGoalSettings(){
-  const opts=[0,3,5,10,15,20];
+  const opts=[0,3,5,10,15,20,25,30];
   $('#goalSet').innerHTML=MODES.map(m=>`
     <div class="row" style="margin-bottom:8px">
       <span style="width:80px;flex-shrink:0;font-size:14px">${m.n}</span>
