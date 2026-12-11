@@ -648,7 +648,7 @@ nav button.on::before{content:'';position:absolute;top:0;left:30%;right:30%;heig
    ====================================================================== */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const KEY='echo.v1';
-const APPVER='echo-v34';   // 更新腳本會自動同步這個數字，用來確認手機跑的是哪一版
+const APPVER='echo-v35';   // 更新腳本會自動同步這個數字，用來確認手機跑的是哪一版
 
 /* ---------- 儲存 ---------- */
 /* 句子進度重置：把 EPOCH 加 1 就會在下次開 App 時清掉所有句子進度（保留金鑰、設定、自訂句、文章、連續天數） */
@@ -1233,23 +1233,42 @@ let voices=[];
 function loadVoices(){ voices=speechSynthesis.getVoices()||[]; }
 loadVoices(); if('speechSynthesis' in window) speechSynthesis.onvoiceschanged=loadVoices;
 
+// 開頭幾個音被吃掉：喇叭／藍牙耳機閒置一陣子會休眠，硬體醒來要幾百毫秒，
+// 這段時間唸出來的音就不見了；剛用完麥克風時 iOS 要把音訊從「錄音」切回「播放」，也會吃掉開頭。
+// 對策：唸之前先用 Web Audio 播一小段無聲音訊把輸出叫醒，並視情況多等一下才開始唸。
+let audioCtx=null, lastAudioAt=0, lastMicAt=0, speakSeq=0;
+function wakeAudio(ms){
+  try{
+    const AC=window.AudioContext||window.webkitAudioContext; if(!AC) return;
+    if(!audioCtx) audioCtx=new AC();
+    if(audioCtx.state==='suspended') audioCtx.resume().catch(()=>{});
+    const buf=audioCtx.createBuffer(1,Math.max(1,Math.round(audioCtx.sampleRate*ms/1000)),audioCtx.sampleRate);
+    const src=audioCtx.createBufferSource(); src.buffer=buf; src.connect(audioCtx.destination); src.start();
+  }catch(e){}
+}
 let speakKeepAlive=null;
 function speak(text,{rate,onEnd}={}){
   if(!('speechSynthesis' in window)) { toast('這台裝置不支援朗讀'); onEnd&&onEnd(); return; }
   clearInterval(speakKeepAlive); speakKeepAlive=null;
+  const seq=++speakSeq, now=Date.now();
+  const busy=speechSynthesis.speaking||speechSynthesis.pending;
+  // 等多久才開口：剛用過麥克風 450ms；輸出閒置超過 3 秒（可能已休眠）300ms；打斷正在唸的 150ms；其餘 80ms
+  const wait=(recActive||now-lastMicAt<1500)?450:(!busy&&now-lastAudioAt>3000)?300:busy?150:80;
   speechSynthesis.cancel();
+  wakeAudio(wait+400);
   const u=new SpeechSynthesisUtterance(text);
   u.lang=S.set.accent; u.rate=rate??S.set.rate; u.pitch=1;
   if(!voices.length) loadVoices();
   const v=voices.find(v=>v.lang===S.set.accent&&!/eloquence|compact/i.test(v.name))||voices.find(v=>v.lang&&v.lang.startsWith('en'));
   if(v) u.voice=v;
-  const stop=()=>{ clearInterval(speakKeepAlive); speakKeepAlive=null; };
+  const stop=()=>{ clearInterval(speakKeepAlive); speakKeepAlive=null; lastAudioAt=Date.now(); };
   // iOS Safari 的已知 bug：speechSynthesis 唸久一點會自己卡住/變慢，
   // 每隔幾秒 pause 再 resume 一次可以避開它，不然聽起來就會一卡一卡
   u.onstart=()=>{ speakKeepAlive=setInterval(()=>{ try{ speechSynthesis.pause(); speechSynthesis.resume(); }catch(e){} },4000); };
   u.onend=()=>{ stop(); onEnd&&onEnd(); };
   u.onerror=()=>{ stop(); onEnd&&onEnd(); };
-  setTimeout(()=>speechSynthesis.speak(u),60);
+  // seq 檢查：連點兩次時，前一次排好的那句不要再唸出來
+  setTimeout(()=>{ if(seq!==speakSeq) return; lastAudioAt=Date.now(); speechSynthesis.speak(u); },wait);
 }
 
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -1270,8 +1289,8 @@ function listen({onPartial,onDone,onError}){
     }
     onPartial&&onPartial((finalTx+interim).trim());
   };
-  rec.onerror=e=>{ recActive=false; onError&&onError(e.error||'error'); };
-  rec.onend=()=>{ recActive=false; onDone&&onDone(best.trim()); };
+  rec.onerror=e=>{ recActive=false; lastMicAt=Date.now(); onError&&onError(e.error||'error'); };
+  rec.onend=()=>{ recActive=false; lastMicAt=Date.now(); onDone&&onDone(best.trim()); };
   try{ rec.start(); recActive=true; }catch(e){ onError&&onError('start'); }
   return rec;
 }
@@ -4640,6 +4659,7 @@ if('serviceWorker' in navigator && location.protocol==='https:'){
 // 解鎖 iOS 語音（需使用者手勢）
 document.addEventListener('touchstart',function unlock(){
   if('speechSynthesis' in window){ const u=new SpeechSynthesisUtterance(''); u.volume=0; try{speechSynthesis.speak(u);}catch(e){} }
+  wakeAudio(50); // iOS 的 AudioContext 也要使用者手勢才能解鎖，之後自動朗讀前的喚醒才有效
   document.removeEventListener('touchstart',unlock);
 },{once:true});
 </script>
