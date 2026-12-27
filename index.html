@@ -648,11 +648,13 @@ nav button.on::before{content:'';position:absolute;top:0;left:30%;right:30%;heig
    ====================================================================== */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const KEY='echo.v1';
-const APPVER='echo-v35';   // 更新腳本會自動同步這個數字，用來確認手機跑的是哪一版
+const APPVER='echo-v36';   // 更新腳本會自動同步這個數字，用來確認手機跑的是哪一版
 
 /* ---------- 儲存 ---------- */
 /* 句子進度重置：把 EPOCH 加 1 就會在下次開 App 時清掉所有句子進度（保留金鑰、設定、自訂句、文章、連續天數） */
 const EPOCH=1;
+/* 連續天數補救：這一天沒練也不算中斷（那天不加天數，日曆照樣顯示沒練） */
+const STREAK_FIX='2026-12-26';
 const DEFAULT={
   prog:{},          // id -> {ease,int,due,reps,lapses,best,seen}
   custom:[],        // 自訂 / AI 生成 / 聊天錯句
@@ -722,7 +724,19 @@ function migrate(o){
   S2.voc=Object.assign({lv:1,xp:0,dir:'mix',w:{},t:0},o.voc||{});
   S2.gsat=Object.assign({r:{},mock:[],tr:{},es:{}},o.gsat||{});
   if((o.epoch||0)<EPOCH) resetProgress(S2);
-  return S2;
+  return fixStreak(S2);
+}
+/* 把 STREAK_FIX 前後兩段連續天數接起來。補過之後條件就不成立，重複呼叫不會多加。 */
+function fixStreak(o){
+  const shift=(d,n)=>new Date(Date.parse(d)+n*864e5).toISOString().slice(0,10);
+  const before=shift(STREAK_FIX,-1);
+  if(o.lastDay===before){ o.lastDay=STREAK_FIX; return o; }        // 還沒開始新的一輪：下次練習直接接上
+  const since=Math.round((Date.parse(o.lastDay)-Date.parse(STREAK_FIX))/864e5);
+  if(!(since>0) || o.streak!==since) return o;                     // 目前這輪不是從隔天重新算起的
+  const days=new Set(Object.keys(o.log||{}).filter(d=>o.log[d]>0));
+  Object.values(o.reads||{}).forEach(x=>{ if(x&&x.t) days.add(new Date(x.t).toLocaleDateString('sv')); });   // 只讀文章的日子也算
+  for(let d=before; days.has(d); d=shift(d,-1)) o.streak++;
+  return o;
 }
 function resetProgress(o){
   const now=Date.now();
@@ -898,7 +912,7 @@ function mergeState(local,remote){
   if((R.ts||0)>(L.ts||0) && R.set&&R.set.goals) m.set.goals=Object.assign({},m.set.goals,R.set.goals);
   m.set.keys=L.set.keys;               // 金鑰永遠用本機的
   m.ts=Math.max(L.ts||0,R.ts||0);
-  return m;
+  return fixStreak(m);
 }
 
 async function sbFetch(path,opt={}){
@@ -4288,7 +4302,8 @@ function heatStats(){
   const days=Object.keys(S.log||{}).filter(d=>S.log[d]>0).sort();
   let best=0, run=0, prev=null;
   days.forEach(d=>{
-    run = (prev && Math.round((new Date(d)-new Date(prev))/864e5)===1) ? run+1 : 1;
+    const gap = prev ? Math.round((new Date(d)-new Date(prev))/864e5) : 0;
+    run = (gap===1 || (gap===2 && prev<STREAK_FIX && d>STREAK_FIX)) ? run+1 : 1;   // 補救的那天不算中斷
     best=Math.max(best,run); prev=d;
   });
   const ym=today().slice(0,7);
