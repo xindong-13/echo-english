@@ -648,7 +648,7 @@ nav button.on::before{content:'';position:absolute;top:0;left:30%;right:30%;heig
    ====================================================================== */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const KEY='echo.v1';
-const APPVER='echo-v36';   // 更新腳本會自動同步這個數字，用來確認手機跑的是哪一版
+const APPVER='echo-v37';   // 更新腳本會自動同步這個數字，用來確認手機跑的是哪一版
 
 /* ---------- 儲存 ---------- */
 /* 句子進度重置：把 EPOCH 加 1 就會在下次開 App 時清掉所有句子進度（保留金鑰、設定、自訂句、文章、連續天數） */
@@ -2072,7 +2072,7 @@ function showResult(said,forced){
       <button class="btn purple grow" id="rAI">✨ AI 點評</button>
       <button class="btn grow" id="rMore">📚 其他說法</button>
     </div>
-    <button class="btn pri full" id="rNext">下一題 →</button>`;
+    <button class="btn pri full" id="rNext">下一題 →<span class="kbh">（Enter）</span></button>`;
   $('#rPlay').onclick=()=>speak(cur.en);
   $('#rRetry').onclick=()=>stepSpeak();
   $('#rNext').onclick=()=>{ qi++; step(); window.scrollTo(0,0); };
@@ -2091,6 +2091,7 @@ async function judgeAnswer(item,said,auto){
     return toast('這個功能需要 API 金鑰，請到「我的 → AI 設定」設定');
   }
   const slot=$('#judgeSlot'); if(!slot) return;
+  const wasReview=ROUND.review, snap=ROUND.revSnap;
   const jb=$('#rJudge'); if(jb){ jb.disabled=true; jb.innerHTML='<span class="spin"></span> AI 判斷中…'; }
   slot.innerHTML=`<div class="note" style="color:var(--blue);background:rgba(96,165,250,.09)"><span class="spin"></span> AI 正在看你的說法…</div>`;
   try{
@@ -2120,6 +2121,14 @@ async function judgeAnswer(item,said,auto){
     if(J.ok){
       const added=addAlt(item.id,clean);
       (J.others||[]).slice(0,2).forEach(o=>addAlt(item.id,o));
+      if(!slot.isConnected){            // 等 AI 時已經按了下一題：成績記回原本那題，不動現在的畫面
+        const p=pget(item.id); p.best=Math.max(p.best||0,Math.max(88,Math.min(100,J.score||90)));
+        wrongDel(item.id);
+        if(wasReview){ const now=ROUND.revSnap; ROUND.revSnap=snap; revOverride(item.id,'translate'); ROUND.revSnap=now; }
+        else markPass(item.id,'translate');
+        save(); toast('✅ 剛剛那題 AI 判定也對，已算過關',3000);
+        return;
+      }
       showResult(said,{acc:Math.max(88,Math.min(100,J.score||90)),note:J.note||'你這樣說也對，已加進這題的可接受說法。'});
       toast(added?'✅ 已把你的說法存起來，下次直接算對':'✅ 這樣說也對');
     }else{
@@ -2271,7 +2280,7 @@ function clozeResult(gaveUp){
       <button class="btn grow" id="zPlay">🔊 唸一次</button>
       <button class="btn grow" id="zAgain">🔁 再填一次</button>
     </div>
-    <button class="btn pri full" id="zNext">下一題 →</button>`;
+    <button class="btn pri full" id="zNext">下一題 →<span class="kbh">（Enter）</span></button>`;
   $('#zPlay').onclick=()=>speak(cur.en);
   $('#zAgain').onclick=()=>stepCloze();
   $('#zNext').onclick=()=>{ qi++; step(); window.scrollTo(0,0); };
@@ -2388,7 +2397,7 @@ function stepBuild(){
         <button class="btn grow" id="bPlay">🔊 聽一次</button>
         <button class="btn grow" id="bAgain">🔁 重排</button>
       </div>
-      <button class="btn pri full" id="bNext">下一題 →</button>`;
+      <button class="btn pri full" id="bNext">下一題 →<span class="kbh">（Enter）</span></button>`;
     $('#bPlay').onclick=()=>speak(cur.en);
     $('#bAgain').onclick=()=>stepBuild();
     $('#bNext').onclick=()=>{ qi++; step(); window.scrollTo(0,0); };
@@ -2640,7 +2649,7 @@ function quickResult(said){
       <button class="btn grow" id="rPlay">🔊 再聽題目</button>
       <button class="btn grow" id="rRetry">🔁 換個說法再答</button>
     </div>
-    <button class="btn pri full" id="rNext">下一題 →</button>`;
+    <button class="btn pri full" id="rNext">下一題 →<span class="kbh">（Enter）</span></button>`;
   $('#rPlay').onclick=()=>speak(cur.q);
   $('#rRetry').onclick=()=>stepQuick();
   $('#rNext').onclick=()=>{ qi++; step(); window.scrollTo(0,0); };
@@ -2847,6 +2856,17 @@ function vocAnswer(k){
   $('#cControls').innerHTML=`<button class="btn pri full" id="vNext">下一題 →<span class="kbh">（Enter）</span></button>`;
   $('#vNext').onclick=()=>{ qi++; step(); window.scrollTo(0,0); };   // 答對答錯都停在這，自己按下一題
 }
+// 其他模式：結果畫面按 Enter = 下一題。
+// 送出答案的那一下 Enter 也會傳到這裡，但輸入框已經 preventDefault，用 defaultPrevented 擋掉才不會送出後立刻跳題；
+// repeat 擋按住不放，keyCode 229 擋 Safari 輸入法選字的 Enter。
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Enter'||e.defaultPrevented||e.repeat||e.isComposing||e.keyCode===229) return;
+  if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey) return;
+  const next=$('#rNext')||$('#zNext')||$('#bNext'); if(!next||!next.offsetParent) return;
+  if($('#sheet').classList.contains('on')) return;
+  if(/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)||e.target.isContentEditable) return;
+  e.preventDefault(); next.click();
+});
 // 單字模式鍵盤快捷鍵：1～4 選答案、0 = 不知道、Enter／空白鍵 = 下一題、R = 再唸一次
 document.addEventListener('keydown',e=>{
   if(e.ctrlKey||e.metaKey||e.altKey||e.isComposing) return;
